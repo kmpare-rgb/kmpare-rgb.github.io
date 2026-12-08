@@ -1,6 +1,6 @@
 # Kalen Pare — Engineering Portfolio
 
-A responsive React + Vite + TypeScript portfolio with Tailwind CSS and GSAP. Includes seven case studies, continuously looping experience and personal-photo carousels, image lightboxes, and GitHub Pages deployment.
+A responsive React + Vite + TypeScript portfolio with Tailwind CSS and GSAP. Includes nine case studies, continuously looping experience and personal-photo carousels, image lightboxes, and GitHub Pages deployment.
 
 ## Run locally
 
@@ -83,3 +83,7 @@ git push origin main
 ```
 
 The Deploy portfolio to GitHub Pages workflow builds and publishes automatically. Follow its progress in the repository Actions tab. Do not upload `dist` or `node_modules`; GitHub builds from the source. The contact form remains disabled until its deferred email-delivery setup is completed.
+
+## New project placeholders
+
+Edit `src/content/projects/project-08.json` for Fixed-Jaw Pneumatic Parallel Gripper and `src/content/projects/project-09.json` for Multi-Axis Robotic CNC Milling. Replace the placeholder summaries and section text, set the real status and tools, and add hero/gallery assets using an existing project as an example. These projects appear on the Projects page; set `featured` to `true` if you also want them on the homepage. Committing edits to `main` automatically deploys them.
