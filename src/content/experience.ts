@@ -39,13 +39,6 @@ export const experience = [
             "Universal framing jig with a 60% cycle-time reduction.",
             "Time studies and systematic process validation."
         ],
-        "image": {
-            "src": "images/projects/project-05/actionshot.webp",
-            "small": "images/projects/project-05/actionshot-small.webp",
-            "alt": "ABB robot in the wall fabrication pilot",
-            "caption": "ABB robot in the wall fabrication pilot",
-            "width": 298,
-            "height": 170
-        }
+        "image": null
     }
 ];

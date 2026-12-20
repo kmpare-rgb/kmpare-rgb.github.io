@@ -1,6 +1,115 @@
-import { projects, assetUrl, projectUrl, type Project } from '../content';
-import { ProjectImage, PlaceholderVisual } from '../components/ProjectCard';
-import { ProjectGallery } from '../components/ProjectGallery';
-export function ProjectDetail({ project: p }: {
-    project: Project;
-}) { const next = projects[(projects.indexOf(p) + 1) % projects.length]; return <article className="container page-content case-study"><a className="back-link mono" href={assetUrl('projects/')}>← ALL PROJECTS</a><header className="case-header"><div className="project-meta mono"><span>PROJECT {String(p.order).padStart(2, '0')} / {p.category}</span><span>{p.status}</span></div><h1>{p.title}</h1><p>{p.description}</p><div className="tags">{p.tools.map(t => <span key={t}>{t}</span>)}</div></header><div className="case-hero">{p.hero ? <ProjectImage image={p.hero} eager/> : <PlaceholderVisual />}</div>{p.metrics.length > 0 && <div className="metrics">{p.metrics.map(([v, l]) => <div key={l}><strong>{v}</strong><span>{l}</span></div>)}</div>}<div className="case-body"><aside className="case-aside">{p.objectives.length > 0 && <a href="#objectives">The challenge</a>}{p.contributions.length > 0 && <a href="#contributions">My contribution</a>}{p.process.length > 0 && <a href="#process">Design decisions</a>}{p.results.length > 0 && <a href="#results">Results & reflection</a>}{p.gallery.length > 0 && <a href="#gallery">Image gallery</a>}</aside><div className="case-sections">{p.objectives.length > 0 && <section id="objectives"><h2>Objectives</h2><ul className="detail-list">{p.objectives.map(s => <li key={s}>{s}</li>)}</ul></section>}{p.contributions.length > 0 && <section id="contributions"><h2>My Contribution</h2><ul className="detail-list">{p.contributions.map(s => <li key={s}>{s}</li>)}</ul></section>}{p.process.length > 0 && <section id="process"><h2>Design Process</h2><div className="process-list">{p.process.map((s, i) => <div className="process-step" key={s.title}><span className="mono">0{i + 1}</span><div><h3>{s.title}</h3><p>{s.body}</p></div></div>)}</div></section>}{p.results.length > 0 && <section id="results"><h2>Results</h2><ul className="detail-list">{p.results.map(s => <li key={s}>{s}</li>)}</ul>{p.lessons.length > 0 && <div className="lessons"><h3>Lessons & next steps</h3><ul>{p.lessons.map(s => <li key={s}>{s}</li>)}</ul></div>}</section>}{p.missing && <section className="content-note"><p className="eyebrow placeholder">CONTENT TO COMPLETE</p><ul>{p.missing.map(s => <li key={s}>{s}</li>)}</ul></section>}{p.modules && <section><h2>Module breakdown</h2><div className="module-grid">{p.modules.map((m, i) => <div className="module-card" key={m.title}><span className="mono">MODULE 0{i + 1}</span><h3>{m.title}</h3><p className="placeholder">{m.body}</p></div>)}</div></section>}</div></div>{p.gallery.length > 0 && <section id="gallery" className="case-gallery"><div className="section-heading"><div><h2>{p.placeholder ? 'Supplied placeholders' : 'Gallery'}</h2></div></div><ProjectGallery images={p.gallery}/></section>}<details className="source-notes"><summary>Content sources & attribution</summary><ul>{p.sources.map(s => <li key={s}>{s}</li>)}</ul><p>Technical claims are drawn from the supplied materials and confirmed updates. Project 3 results are team outcomes.</p></details><a className="next-project" href={projectUrl(next)}><span className="eyebrow">NEXT PROJECT</span><h2>{next.title} <span aria-hidden="true">↗</span></h2></a></article>; }
+import { useEffect, useRef, useState } from 'react';
+import { projects, assetUrl, projectUrl, type Asset, type Project } from '../content';
+
+function LoopVideo({ clip }: { clip: Asset }) {
+  const player = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = player.current!;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let pausedByViewer = false;
+    function sync() {
+      if (!visible || document.hidden || motion.matches) video.pause();
+      else if (!pausedByViewer) void video.play().catch(() => { /* Controls stay available. */ });
+    }
+    function onPause() {
+      if (visible && !document.hidden && !motion.matches && video.paused) pausedByViewer = true;
+    }
+    function onPlay() { pausedByViewer = false; }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    video.addEventListener('pause', onPause);
+    video.addEventListener('play', onPlay);
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener('pause', onPause);
+      video.removeEventListener('play', onPlay);
+      motion.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+      video.pause();
+    };
+  }, []);
+  return (
+    <video ref={player} src={assetUrl(clip.src)} aria-label={clip.alt}
+      poster={clip.poster ? assetUrl(clip.poster) : undefined}
+      muted loop playsInline controls preload={clip.poster ? 'none' : 'metadata'}>
+      <a href={assetUrl(clip.src)}>Open video</a>
+    </video>
+  );
+}
+
+const ids = ['task', 'process', 'results'];
+
+export function ProjectDetail({ project }: { project: Project }) {
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState<Asset>();
+  function photo(image: Asset, cover = false) {
+    return (
+      <button key={image.src} className="story-photo" aria-label={'Enlarge ' + image.alt}
+        onClick={() => { setZoom(image); viewer.current?.showModal(); }}>
+        <img src={assetUrl(image.small ?? image.src)} alt={image.alt}
+          decoding="async" loading={cover ? 'eager' : 'lazy'} fetchPriority={cover ? 'high' : 'auto'} />
+      </button>
+    );
+  }
+
+  return (
+    <article className="container page-content story">
+      <a className="story-back" href={assetUrl('projects/')}>← All projects</a>
+      <header className="story-header">
+        <div>
+          <p className="story-category">{project.category}</p>
+          <h1>{project.title}</h1>
+          <p className="story-intro">{project.summary}</p>
+          <div className="tags">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
+        </div>
+        {photo(project.hero, true)}
+      </header>
+      <nav className="story-nav" aria-label="On this page">
+        {project.sections.map((s, i) => <a key={ids[i]} href={'#' + ids[i]}>{s.title}</a>)}
+      </nav>
+      {project.sections.map((section, i) => (
+        <section className="story-section" key={ids[i]} id={ids[i]}>
+          <h2>{section.title}</h2>
+          {section.rows.map(({ heading, copy, media }, j) => {
+            const split = media.length === 1 && !media[0].video && copy.length > 0;
+            return (
+              <div className={split ? 'story-row paired' : 'story-row'} key={j}>
+                {(heading || copy.length > 0) && (
+                  <div className="story-copy">
+                    {heading && <h3>{heading}</h3>}
+                    {copy.map((block, k) => Array.isArray(block)
+                      ? <ul key={k}>{block.map((item, n) => <li key={n}>{item}</li>)}</ul>
+                      : <p key={k}>{block}</p>)}
+                  </div>
+                )}
+                {media.length > 0 && (
+                  <div className="story-media">
+                    {media.map(asset => asset.video
+                      ? <LoopVideo key={asset.src} clip={asset} />
+                      : photo(asset))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      ))}
+      <dialog ref={viewer} className="story-viewer" aria-label="Enlarged project image"
+        onClose={() => setZoom(undefined)} onClick={() => viewer.current?.close()}>
+        <button aria-label="Close image" type="button">×</button>
+        {zoom && <img src={assetUrl(zoom.src)} alt={zoom.alt} />}
+      </dialog>
+      <a className="story-next" href={projectUrl(next)}>
+        <span>Next project</span>
+        <strong>{next.title} <span aria-hidden="true">↗</span></strong>
+      </a>
+    </article>
+  );
+}

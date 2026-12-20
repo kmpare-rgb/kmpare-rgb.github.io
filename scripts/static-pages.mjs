@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-const dir = 'src/content/projects';
-const projects = fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'))).sort((a,b)=>a.order-b.order);
+import { readProjects } from './projects.mjs';
+const projects = readProjects();
 const template=fs.readFileSync('dist/index.html','utf8');
 const base=(process.env.VITE_BASE_PATH||'/').replace(/\/?$/,'/');
 const origin=(process.env.SITE_URL||'').replace(/\/$/,'');

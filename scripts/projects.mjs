@@ -1,0 +1,92 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = 'public/work';
+
+// The same content feeds Vite, the project cards, and the static page metadata.
+// Support just the Markdown used in the project READMEs. Never inject raw HTML.
+export function readProjects() {
+  const folders = fs.readdirSync(root, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && /^\d+-/.test(entry.name))
+    .map(entry => entry.name)
+    .sort((a, b) => parseInt(a) - parseInt(b));
+  const projects = folders.map(readProject);
+  if (!projects.length || new Set(projects.map(p => p.slug)).size !== projects.length)
+    throw new Error('Expected project folders with unique URL slugs in ' + root);
+  return projects;
+}
+
+function readProject(folder) {
+  const slug = folder.replace(/^\d+-/, '');
+  const file = path.join(root, folder, 'README.md');
+  const fail = message => { throw new Error(file + ' — ' + message); };
+  if (!/^[a-z0-9-]+$/.test(slug)) fail('Use a lowercase, hyphenated folder name.');
+  const source = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n').trim();
+  const header = source.match(/^---\n([\s\S]*?)\n---\n/);
+  if (!header) fail('Missing category and tools header.');
+  const field = key => header[1].split('\n').find(line => line.startsWith(key + ':'))
+    ?.slice(key.length + 1).trim() || '';
+  const category = field('category');
+  const tools = field('tools').split(',').map(s => s.trim()).filter(Boolean);
+  const lines = source.slice(header[0].length).split('\n').map(s => s.trim());
+  const first = lines.findIndex(Boolean);
+  if (!lines[first]?.startsWith('# ')) fail('Start with # Project title.');
+  const title = lines[first].slice(2);
+  let summary = '', hero, section, row;
+  const sections = [];
+
+  function media(line) {
+    const match = line.match(/^(!?)\[(.+?)\]\((.+?)\)$/);
+    if (!match) return;
+    const [, image, alt, name] = match;
+    const video = /\.(mp4|webm)$/i.test(name);
+    if (!video && (!image || !/\.(webp|jpe?g|png|avif|gif)$/i.test(name)))
+      fail('Expected an image or video in ' + line);
+    const src = path.posix.join('work', folder, name);
+    if (!src.startsWith('work/') || !fs.existsSync('public/' + src))
+      fail('Cannot find ' + name);
+    const preview = src.replace(/(\.\w+)$/, '-small$1');
+    const small = !video && fs.existsSync('public/' + preview) ? preview : undefined;
+    const still = src.replace(/\.\w+$/, '-poster.webp');
+    const poster = video && fs.existsSync('public/' + still) ? still : undefined;
+    return { src, small, alt, video, poster };
+  }
+
+  function startRow(heading = '') {
+    row = { heading, copy: [], media: [] };
+    section.rows.push(row);
+  }
+
+  for (const line of lines.slice(first + 1)) {
+    if (!line) continue;
+    if (line.startsWith('## ')) {
+      section = { title: line.slice(3), rows: [] };
+      sections.push(section);
+      row = undefined;
+      continue;
+    }
+    const asset = media(line);
+    if (!section) {
+      if (!asset) summary = (summary + ' ' + line).trim();
+      else if (!hero && !asset.video) hero = asset;
+      else fail('Place one cover image before the first ## heading.');
+    } else if (line.startsWith('### ')) {
+      startRow(line.slice(4));
+    } else if (asset) {
+      if (!row) startRow();
+      row.media.push(asset);
+    } else {
+      if (line.startsWith('![')) fail('Check image syntax on ' + line);
+      if (!row || row.media.length) startRow();
+      if (line.startsWith('- ')) {
+        const last = row.copy.at(-1);
+        if (Array.isArray(last)) last.push(line.slice(2));
+        else row.copy.push([line.slice(2)]);
+      } else row.copy.push(line);
+    }
+  }
+  if (!title || !summary || !hero || !category || sections.length !== 3 ||
+      sections.some(s => !s.rows.length))
+    fail('Provide a title, summary, cover image, category and three populated ## sections.');
+  return { slug, title, summary, category, tools, hero, sections };
+}
