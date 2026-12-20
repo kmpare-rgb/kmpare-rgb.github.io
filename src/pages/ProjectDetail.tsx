@@ -77,8 +77,9 @@ export function ProjectDetail({ project }: { project: Project }) {
       {project.sections.map((section, i) => (
         <section className="story-section" key={ids[i]} id={ids[i]}>
           <h2>{section.title}</h2>
-          {section.rows.map(({ heading, copy, media }, j) => {
-            const split = media.length === 1 && !media[0].video && copy.length > 0;
+          {section.rows.map(({ heading, copy, media, stack }, j) => {
+            const stacked = stack && media.every(asset => !asset.video);
+            const split = copy.length > 0 && (stacked || (media.length === 1 && !media[0].video));
             return (
               <div className={split ? 'story-row paired' : 'story-row'} key={j}>
                 {(heading || copy.length > 0) && (
@@ -90,7 +91,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   </div>
                 )}
                 {media.length > 0 && (
-                  <div className="story-media">
+                  <div className={stacked ? 'story-media stacked' : 'story-media'}>
                     {media.map(asset => asset.video
                       ? <LoopVideo key={asset.src} clip={asset} />
                       : photo(asset))}

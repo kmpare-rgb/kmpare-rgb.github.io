@@ -12,6 +12,7 @@ export type StoryRow = {
   heading: string;
   copy: (string | string[])[];
   media: Asset[];
+  stack?: boolean;
 };
 
 export type Project = {

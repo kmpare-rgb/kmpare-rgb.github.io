@@ -28,7 +28,22 @@ The first image appears beside the title and on the project card. The short para
 [Watch the second pickup test](pickup.mp4)
 ```
 
-Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. One photo sits beside its text on desktop. Consecutive photos share a row, and the next paragraph starts a new row. The text inside image and video links describes the media for accessibility. It never appears as a caption.
+Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. The next paragraph after a photo starts a new row.
+
+### Photo layout
+
+One photo sits beside its text on desktop. For two photos, the space between the image lines controls the layout.
+
+- **Stacked beside the text** — Leave a blank line between the photos, as in [Function & Risk Breakdown](public/work/01-robotic-framing-nailer/README.md#function--risk-breakdown). On phones, both photos appear below the text.
+- **Side by side below the text** — Put the photos on consecutive lines. They wrap when space is limited.
+
+```md
+![Labelled modules](labeledmodules.webp)
+
+![Capability testing](assumptiontest.webp)
+```
+
+The text inside image and video links describes the media for accessibility. It never appears as a caption.
 
 Use WebP, JPG, PNG, AVIF or GIF for pictures. An optional smaller copy named `fixture-small.webp` loads inline while the original opens on click. Use an H.264 MP4 or WebM for video. Add a still named `pickup-poster.webp` beside `pickup.mp4` to give the clip a preview. Clips loop muted while visible, with playback controls. Visitors who prefer reduced motion can start them manually. The first two projects share [one video](public/work/framing-test.mp4) using `../framing-test.mp4`.
 

@@ -57,7 +57,8 @@ function readProject(folder) {
     section.rows.push(row);
   }
 
-  for (const line of lines.slice(first + 1)) {
+  for (let i = first + 1; i < lines.length; i++) {
+    const line = lines[i];
     if (!line) continue;
     if (line.startsWith('## ')) {
       section = { title: line.slice(3), rows: [] };
@@ -74,6 +75,8 @@ function readProject(folder) {
       startRow(line.slice(4));
     } else if (asset) {
       if (!row) startRow();
+      // A blank line between photos requests a stack instead of a gallery.
+      if (row.media.length && !lines[i - 1]) row.stack = true;
       row.media.push(asset);
     } else {
       if (line.startsWith('![')) fail('Check image syntax on ' + line);
