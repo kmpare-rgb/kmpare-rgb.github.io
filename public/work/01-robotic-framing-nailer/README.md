@@ -7,7 +7,7 @@ tools: Pneumatics, End-of-arm tooling, Prototyping
 
 A tool combining a framing nailer with a custom design so that one robot can handle, align, and fasten timber wall panels.
 
-![The framing tool on the wrist of the ABB robot](nailer.webp)
+![The framing tool on the wrist of the ABB robot](NailgunHero.webp)
 
 ## The Task
 
