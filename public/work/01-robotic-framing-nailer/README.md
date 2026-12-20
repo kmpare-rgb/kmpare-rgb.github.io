@@ -26,27 +26,29 @@ Overall, this was a fun challenge to tackle: developing an automated solution fo
 ## Design process
 
 ### Defining the Problem
-One of the big takeaways from working in industry is that even a great solution can be useless if it is not solving the right problem. 
+One of the biggest lessons I’ve learned working in industry is that even a great solution can be useless if it isn’t solving the right problem.
 
-We make the best decisions we can based on the information we have at the given time, so it was essential that before I dove into the design, I fully understood the challenges and constraints of the product we were building. 
+We make the best decisions we can with the information we have at the time, so before diving into the design, it was essential that I understood the challenges and constraints of the product we were building.
 
-I spent a week on the floor manually framing the walls with one of our customers' carpenters. I learned all of the tips and tricks that carpenters use to manipulate the lumber to work for them and how they use techniques to straighten out lumber defects. Through physically building wall panels with my own hands, I learned about the building intricacies that aren't shown on the drawings and developed a good intuition for the number of degrees of freedom I would need. 
+I spent a lot of time on the shop floor manually framing walls alongside carpenters. I learned the tips and techniques carpenters use to manipulate lumber and work around defects, like straightening a bowed stud or bringing members flush at a joint.
+
+Building the panels myself helped me understand the intricacies that don’t show up on the drawings. It also gave me a better intuition for the movements and degrees of freedom the automated system would need.
 
 ![manual framing](PWManual.webp)
 
 ### Function & Risk Breakdown
 
-Once I understood the requirements to build a code-compliant wall, I began breaking down the process into the various capabilities that were necessary and the assumptions I was making in order for those to be true. 
+Once I understood what was required to build a code-compliant wall, I began breaking the framing process down into the functions the system would need to perform. I also listed the assumptions I was making about how each function could be achieved.
 
-I made a best guess that the following modules were required:
+As a starting point, I identified three modules that I thought the end effector would need:
+- Nailgun module: Fasten the studs to the plates while minimizing gaps and meeting the nailing requirements.
+- Gripper module: Accurately align single, double, and triple studs for fastening while correcting for twist and bow.
+- Flushing module: Bring the plates and studs flush with each other by correcting for crook in the plates.
+I then assessed and ranked the risks associated with each module. For each one, I documented why I thought it was necessary, the different solutions that might work, and the assumptions behind those solutions.
 
-- The Nailgun Module -- Capable of fastening the studs to the plates while minimizing gaps and meeting nailing requirements. 
-- A Gripper Module -- Capable of aligning single to triple studs accurately for fastening while correcting twist and bow in the studs.
-- A Flushing Module -- Ensures that the plates and studs are flush by correcting the crook of the plates.=
+Rather than trying to design all three modules into a perfect solution right away, I focused first on the most critical and highest-risk functions. This allowed me to test my assumptions, learn from the results, and improve each module before integrating it into the final design.
 
-I then assessed the risk of each module by ranking them and listing all of my assumptions for why they were necessary and the various kinds of solutions that might work and the other assumptions associated with those solutions. 
-
-Rather than trying to design a perfect solution with all three modules immediately, I determined which were the highest-risk and most critical functions so that I could design those first, test my assumptions, learn from them, and improve that module before integrating it into the final product.
+![labelled modules](labelledmodules.webp)
 
 ### Capability Experiments
 
