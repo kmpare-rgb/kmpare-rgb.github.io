@@ -1,5 +1,5 @@
 ---
-category: Robotic tooling · RoBIM Technologies
+category: RoBIM Technologies
 tools: Pneumatics, End-of-arm tooling, Prototyping
 ---
 
@@ -50,14 +50,13 @@ Rather than trying to design all three modules into a perfect solution right awa
 
 ![labelled modules](labeledmodules.webp) 
 
-![A framing nailer lined up with a clamped timber joint on the test table](joint-test.webp)
+![capability testing](Screenshot 2026-12-20 141141.webp) 
 
 ### Capability Experiments
 
 With the required capabilities defined, I started by designing and testing the modules that were the most critical and had the highest risk of failing. 
 
 I went through capability experiments to test my assumptions and went through iterative design cycles when I learned something new that required me to modify my design. 
-
 
 ### Testing the joint
 
