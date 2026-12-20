@@ -15,6 +15,8 @@ With recurring customer POs for manually built partition walls, the goal of this
 
 The most important part of this project was properly defining the engineering problems I was solving. Each customer’s wall panels were unique, with single, double, or triple 2×4 studs and built-up sections that often included horizontal 2×6s. The panels varied in length up to 12 feet and in height from 8 to 10 feet.
 
+![](PWManual.webp)
+
 Working with dimensional lumber also introduced challenges that had to be considered in the design. A 2×4, for example, has nominal dimensions of 1.5 × 3.5 inches, but the actual dimensions could vary by up to 1/8 inch. Lumber also has defects like crook, bow, twist, and wane, all of which affect how it behaves when manipulated. A stud could be placed in the correct position and still leave a gap at the joint.
 
 I needed a tool that could bring irregular lumber into contact with the plate, align the members so they were flush, and hold everything in place for fastening.
