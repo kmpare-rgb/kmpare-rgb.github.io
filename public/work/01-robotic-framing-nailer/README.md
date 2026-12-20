@@ -48,7 +48,7 @@ I then assessed and ranked the risks associated with each module. For each one, 
 
 Rather than trying to design all three modules into a perfect solution right away, I focused first on the most critical and highest-risk functions. This allowed me to test my assumptions, learn from the results, and improve each module before integrating it into the final design.
 
-![labelled modules](labelledmodules.webp)
+![labelled modules](labeledmodules.webp)
 
 ### Capability Experiments
 
