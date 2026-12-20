@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { projects, assetUrl, projectUrl, type Asset, type Project } from '../content';
+import { projects, assetUrl, preview, previewQuery, projectUrl, type Asset, type Project, type ProjectMedia, type PhotoSize } from '../content';
+import { measuredWidth, Settings, SizeControls, sizeLine, sizeStyle } from '../components/PhotoSizing';
 
 function LoopVideo({ clip }: { clip: Asset }) {
   const player = useRef<HTMLVideoElement>(null);
@@ -49,19 +50,57 @@ export function ProjectDetail({ project }: { project: Project }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const viewer = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState<Asset>();
-  function photo(image: Asset, cover = false) {
+  const [selected, select] = useState<{ photo: ProjectMedia; group: ProjectMedia[]; button: HTMLButtonElement }>();
+  const [sizes, setSizes] = useState(project.sizes);
+  const current = selected?.photo.name;
+  const lines = Object.entries(sizes)
+    .filter(([name, size]) => name !== 'card' && size !== project.sizes[name])
+    .map(([name, size]) => sizeLine(name, size)).join('\n');
+
+  function update(name: string, size?: PhotoSize) {
+    const nextSizes = { ...sizes };
+    if (size) nextSizes[name] = size;
+    else delete nextSizes[name];
+    setSizes(nextSizes);
+  }
+
+  function matchWidths() {
+    if (!selected) return;
+    const { button, photo, group } = selected;
+    const width = sizes[photo.name]?.width ?? measuredWidth(button);
+    const nextSizes = { ...sizes };
+    for (const item of group) {
+      if (!item.video) nextSizes[item.name] = { ...sizes[item.name], width };
+    }
+    setSizes(nextSizes);
+  }
+
+  function photo(image: ProjectMedia, cover = false, group: ProjectMedia[] = []) {
+    const size = sizes[image.name];
     return (
-      <button key={image.src} className="story-photo" aria-label={'Enlarge ' + image.alt}
-        onClick={() => { setZoom(image); viewer.current?.showModal(); }}>
-        <img src={assetUrl(image.small ?? image.src)} alt={image.alt}
-          decoding="async" loading={cover ? 'eager' : 'lazy'} fetchPriority={cover ? 'high' : 'auto'} />
-      </button>
+      <span key={image.src} className="photo-slot">
+        <button className={'story-photo' + (size ? ' sized' : '')}
+          style={sizeStyle(size)} aria-label={(preview ? 'Resize ' : 'Enlarge ') + image.alt}
+          aria-pressed={preview ? current === image.name : undefined}
+          onClick={e => {
+            if (preview) select({ photo: image, group, button: e.currentTarget });
+            else { setZoom(image); viewer.current?.showModal(); }
+          }}>
+          <img src={assetUrl(image.small ?? image.src)} alt={image.alt}
+            decoding="async" loading={cover ? 'eager' : 'lazy'} fetchPriority={cover ? 'high' : 'auto'} />
+          {preview && <span className="resize-label">Resize</span>}
+        </button>
+      </span>
     );
   }
 
   return (
     <article className="container page-content story">
-      <a className="story-back" href={assetUrl('projects/')}>← All projects</a>
+      <a className="story-back" href={assetUrl('projects/') + previewQuery}>← All projects</a>
+      {preview && <div className="preview-intro">
+        <strong>Photo preview</strong> Select a photo to resize it. A fixed height crops the frame.
+        <a href={projectUrl(project)}>Exit preview</a>
+      </div>}
       <header className="story-header">
         <div>
           <p className="story-category">{project.category}</p>
@@ -94,7 +133,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   <div className={stacked ? 'story-media stacked' : 'story-media'}>
                     {media.map(asset => asset.video
                       ? <LoopVideo key={asset.src} clip={asset} />
-                      : photo(asset))}
+                      : photo(asset, false, media))}
                   </div>
                 )}
               </div>
@@ -102,12 +141,27 @@ export function ProjectDetail({ project }: { project: Project }) {
           })}
         </section>
       ))}
+      {selected && current && (
+        <aside className="photo-editor" aria-label="Photo size">
+          <div className="preview-actions">
+            <strong>{current}</strong>
+            <button type="button" onClick={() => select(undefined)}>Done</button>
+          </div>
+          <SizeControls target={selected.button} size={sizes[current]} change={size => update(current, size)} />
+          <div className="preview-actions">
+            {selected.group.filter(item => !item.video).length > 1 &&
+              <button type="button" onClick={matchWidths}>Match widths</button>}
+            <button type="button" onClick={() => update(current, project.sizes[current])}>Reset photo</button>
+            {lines && <Settings folder={project.folder} lines={lines} />}
+          </div>
+        </aside>
+      )}
       <dialog ref={viewer} className="story-viewer" aria-label="Enlarged project image"
         onClose={() => setZoom(undefined)} onClick={() => viewer.current?.close()}>
         <button aria-label="Close image" type="button">×</button>
         {zoom && <img src={assetUrl(zoom.src)} alt={zoom.alt} />}
       </dialog>
-      <a className="story-next" href={projectUrl(next)}>
+      <a className="story-next" href={projectUrl(next) + previewQuery}>
         <span>Next project</span>
         <strong>{next.title} <span aria-hidden="true">↗</span></strong>
       </a>

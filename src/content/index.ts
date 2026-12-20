@@ -8,10 +8,13 @@ export type Asset = {
   poster?: string;
 };
 
+export type PhotoSize = { width: number; height?: number };
+export type ProjectMedia = Asset & { name: string };
+
 export type StoryRow = {
   heading: string;
   copy: (string | string[])[];
-  media: Asset[];
+  media: ProjectMedia[];
   stack?: boolean;
 };
 
@@ -21,7 +24,8 @@ export type Project = {
   summary: string;
   category: string;
   tools: string[];
-  hero: Asset;
+  hero: ProjectMedia;
+  sizes: Record<string, PhotoSize>;
   folder: string;
   cardPosition: [number, number];
   sections: { title: string; rows: StoryRow[] }[];
@@ -30,4 +34,6 @@ export type Project = {
 declare const __PROJECTS__: Project[];
 export const projects = __PROJECTS__;
 export const assetUrl = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '');
+export const preview = new URLSearchParams(location.search).has('crop');
+export const previewQuery = preview ? '?crop' : '';
 export const projectUrl = (p: Project) => assetUrl('projects/' + p.slug + '/');

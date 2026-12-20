@@ -30,11 +30,25 @@ The first image appears beside the title and on the project card. The short para
 
 Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. The next paragraph after a photo starts a new row.
 
-### Adjusting a project cover
+### Previewing photo sizes and crops
 
-Open the [Projects crop preview](https://kmpare-rgb.github.io/projects/?crop) or [Home crop preview](https://kmpare-rgb.github.io/?crop). Move the slider to keep the part of the photo you want in view. Select the displayed line to copy it. Open the project README from the preview, add or replace the line below `tools` inside the header, and commit. The slider only changes your preview.
+Add `?crop` to the end of a page URL, before any # section link. Start with [Projects](https://kmpare-rgb.github.io/projects/?crop), [Home](https://kmpare-rgb.github.io/?crop) or the [framing nailer](https://kmpare-rgb.github.io/projects/robotic-framing-nailer/?crop).
 
-You can also type `crop: bottom` to keep the lower edge visible, as in the [framing nailer](public/work/01-robotic-framing-nailer/README.md). Other options are `top`, `left`, `right` and `center` (the default). For fine control, `crop: 50% 80%` sets the horizontal position first and vertical position second. Both cards use the same setting. The project detail page always shows the complete photo.
+- On Home and Projects, adjust the cover width, height and crop position. Both cards share the saved settings.
+- Choose **Resize project photos** or open a project with `?crop`. Select a photo, adjust its width as a percentage of its column and choose a height. **Auto height** keeps the original proportions. A fixed height crops to fill the frame. The full photo still opens on click outside preview.
+- Select **Match widths** to apply the selected width to other photos in the same row or stack. **Done** hides the panel. Select any photo to reopen it.
+- Before reloading or leaving the page, choose **Copy settings** and **Edit README**. Paste the lines inside the header below `tools`, replacing matching keys, then commit. The project photo editor copies all changed photo sizes together. Save cover settings separately. **How to save** shows the exact lines.
+
+For example, these settings keep the lower edge of the cover visible, resize the project card image and give both stacked images equal widths.
+
+```yaml
+crop: bottom
+size.card: 95% 360px
+size.labeledmodules.webp: 85% auto
+size.assumptiontest.webp: 85% auto
+```
+
+Remove a size line to restore the original layout. Widths range from 10% to 100%. Heights range from 80px to 1200px and are capped on narrow screens. Cover crops also accept `top`, `left`, `right`, `center` or two percentages (horizontal then vertical), such as `50% 80%`.
 
 ### Photo layout
 

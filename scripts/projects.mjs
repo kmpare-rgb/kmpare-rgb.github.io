@@ -35,6 +35,18 @@ function readProject(folder) {
   const percentages = crop.match(/^(100|\d{1,2})%\s+(100|\d{1,2})%$/);
   const cardPosition = percentages ? percentages.slice(1).map(Number) : positions.get(crop);
   if (!cardPosition) fail('Use top, bottom, left, right, center or two percentages such as 50% 80% for crop.');
+  const sizes = {};
+  for (const line of header[1].split('\n')) {
+    if (!line.startsWith('size.')) continue;
+    const match = line.match(/^size\.(.+?):\s*(\d{1,3})%\s+(auto|\d{1,4}px)\s*$/);
+    if (!match) fail('Expected a photo size such as size.example.webp: 90% auto or 90% 320px.');
+    const [, name, percent, height] = match;
+    const width = Number(percent);
+    const pixels = height === 'auto' ? undefined : parseInt(height, 10);
+    if (width < 10 || width > 100 || (pixels !== undefined && (pixels < 80 || pixels > 1200)))
+      fail('Use a width of 10–100% and a height of auto or 80–1200px.');
+    sizes[name] = { width, height: pixels };
+  }
   const tools = field('tools').split(',').map(s => s.trim()).filter(Boolean);
   const lines = source.slice(header[0].length).split('\n').map(s => s.trim());
   const first = lines.findIndex(Boolean);
@@ -57,7 +69,7 @@ function readProject(folder) {
     const small = !video && fs.existsSync('public/' + preview) ? preview : undefined;
     const still = src.replace(/\.\w+$/, '-poster.webp');
     const poster = video && fs.existsSync('public/' + still) ? still : undefined;
-    return { src, small, alt, video, poster };
+    return { src, name, small, alt, video, poster };
   }
 
   function startRow(heading = '') {
@@ -99,5 +111,5 @@ function readProject(folder) {
   if (!title || !summary || !hero || !category || sections.length !== 3 ||
       sections.some(s => !s.rows.length))
     fail('Provide a title, summary, cover image, category and three populated ## sections.');
-  return { slug, title, summary, category, tools, hero, cardPosition, folder, sections };
+  return { slug, title, summary, category, tools, hero, cardPosition, folder, sizes, sections };
 }

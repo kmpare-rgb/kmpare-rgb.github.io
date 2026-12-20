@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { assetUrl, projectUrl, type Asset, type Project } from '../content';
+import { assetUrl, preview, previewQuery, projectUrl, type Asset, type Project } from '../content';
+import { Settings, SizeControls, sizeLine, sizeStyle } from './PhotoSizing';
 
 export function ProjectImage({ image, eager = false, className = '' }: {
   image: Asset; eager?: boolean; className?: string;
@@ -8,12 +9,12 @@ export function ProjectImage({ image, eager = false, className = '' }: {
     alt={image.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
 }
 
-const preview = new URLSearchParams(location.search).has('crop');
-
 export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const Heading = featured ? 'h3' : 'h2';
   const { hero, title, cardPosition, folder } = project;
-  const url = projectUrl(project);
+  const url = projectUrl(project) + previewQuery;
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
+  const [size, setSize] = useState(project.sizes.card);
   const image = useRef<HTMLImageElement>(null);
   const [position, setPosition] = useState(cardPosition);
   const [vertical, setVertical] = useState(true);
@@ -40,7 +41,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
   return (
     <article className="project-card">
       <a className="project-image-link" href={url} aria-label={'View ' + title}>
-        <div className="project-image">
+        <div className="project-image" ref={preview ? setFrame : undefined} style={sizeStyle(size)}>
           <img ref={image} src={assetUrl(hero.small ?? hero.src)} alt={hero.alt}
             loading="lazy" decoding="async" style={{ objectPosition }} />
         </div>
@@ -51,7 +52,8 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         <p>{project.summary}</p>
         {preview ? (
           <div className="crop-preview">
-            <strong>Preview cover crop</strong>
+            <strong>Cover size &amp; crop</strong>
+            <SizeControls target={frame} size={size} change={setSize} />
             <label>
               {vertical ? 'Top' : 'Left'}
               <input type="range" min="0" max="100" value={position[vertical ? 1 : 0]}
@@ -61,12 +63,11 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
                 }} />
               {vertical ? 'Bottom' : 'Right'}
             </label>
-            <code>crop: {objectPosition}</code>
-            <button type="button" disabled={position.every((n, i) => n === cardPosition[i])}
-              onClick={() => setPosition(cardPosition)}>Reset</button>
-            <p>To save, add or replace this line under <b>tools</b> in the{' '}
-              <a href={'https://github.com/kmpare-rgb/kmpare-rgb.github.io/edit/main/public/work/' + folder + '/README.md'}
-                target="_blank" rel="noopener noreferrer">project README</a> and commit the change.</p>
+            <div className="preview-actions">
+              <button type="button" onClick={() => { setPosition(cardPosition); setSize(project.sizes.card); }}>Reset</button>
+              <a href={url}>Resize project photos →</a>
+            </div>
+            <Settings folder={folder} lines={'crop: ' + objectPosition + (size ? '\n' + sizeLine('card', size) : '')} />
           </div>
         ) : <a className="button primary" href={url}>View More</a>}
       </div>
