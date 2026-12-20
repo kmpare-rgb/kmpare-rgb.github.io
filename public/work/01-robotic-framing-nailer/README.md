@@ -1,6 +1,7 @@
 ---
 category: RoBIM Technologies
 tools: Pneumatics, End-of-arm tooling, Prototyping
+crop: bottom
 ---
 
 # Robotic Framing Nailer

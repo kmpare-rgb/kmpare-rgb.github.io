@@ -27,6 +27,14 @@ function readProject(folder) {
   const field = key => header[1].split('\n').find(line => line.startsWith(key + ':'))
     ?.slice(key.length + 1).trim() || '';
   const category = field('category');
+  const crop = field('crop').toLowerCase() || 'center';
+  const positions = new Map([
+    ['left', [0, 50]], ['right', [100, 50]], ['center', [50, 50]],
+    ['top', [50, 0]], ['bottom', [50, 100]],
+  ]);
+  const percentages = crop.match(/^(100|\d{1,2})%\s+(100|\d{1,2})%$/);
+  const cardPosition = percentages ? percentages.slice(1).map(Number) : positions.get(crop);
+  if (!cardPosition) fail('Use top, bottom, left, right, center or two percentages such as 50% 80% for crop.');
   const tools = field('tools').split(',').map(s => s.trim()).filter(Boolean);
   const lines = source.slice(header[0].length).split('\n').map(s => s.trim());
   const first = lines.findIndex(Boolean);
@@ -91,5 +99,5 @@ function readProject(folder) {
   if (!title || !summary || !hero || !category || sections.length !== 3 ||
       sections.some(s => !s.rows.length))
     fail('Provide a title, summary, cover image, category and three populated ## sections.');
-  return { slug, title, summary, category, tools, hero, sections };
+  return { slug, title, summary, category, tools, hero, cardPosition, folder, sections };
 }

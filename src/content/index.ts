@@ -22,6 +22,8 @@ export type Project = {
   category: string;
   tools: string[];
   hero: Asset;
+  folder: string;
+  cardPosition: [number, number];
   sections: { title: string; rows: StoryRow[] }[];
 };
 

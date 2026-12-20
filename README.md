@@ -30,6 +30,12 @@ The first image appears beside the title and on the project card. The short para
 
 Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. The next paragraph after a photo starts a new row.
 
+### Adjusting a project cover
+
+Open the [Projects crop preview](https://kmpare-rgb.github.io/projects/?crop) or [Home crop preview](https://kmpare-rgb.github.io/?crop). Move the slider to keep the part of the photo you want in view. Select the displayed line to copy it. Open the project README from the preview, add or replace the line below `tools` inside the header, and commit. The slider only changes your preview.
+
+You can also type `crop: bottom` to keep the lower edge visible, as in the [framing nailer](public/work/01-robotic-framing-nailer/README.md). Other options are `top`, `left`, `right` and `center` (the default). For fine control, `crop: 50% 80%` sets the horizontal position first and vertical position second. Both cards use the same setting. The project detail page always shows the complete photo.
+
 ### Photo layout
 
 One photo sits beside its text on desktop. For two photos, the space between the image lines controls the layout.
