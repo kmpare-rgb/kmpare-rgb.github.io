@@ -50,7 +50,7 @@ Rather than trying to design all three modules into a perfect solution right awa
 
 ![labelled modules](labeledmodules.webp) 
 
-![capability testing](Screenshot 2026-12-20 141141.webp) 
+![capability testing](assumptiontest.webp) 
 
 ### Capability Experiments
 
