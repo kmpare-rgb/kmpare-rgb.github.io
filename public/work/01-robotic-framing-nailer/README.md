@@ -1,5 +1,5 @@
 ---
-category: RoBIM Technologies
+category: RoBIM Technologies Inc.
 tools: Pneumatics, End-of-arm tooling, Prototyping
 crop: bottom
 ---
@@ -24,7 +24,10 @@ To handle these challenges, the system needed a certain number of degrees of fre
 
 Overall, this was a fun challenge to tackle: developing an automated solution for building wall panels that would be used in real multi-family homes throughout the city.
 
-## Design process
+![wall1](wallpic1.webp)
+
+![wall2](Wallpic2.webp)
+## Design Process
 
 ### Defining the Problem
 One of the biggest lessons I’ve learned working in industry is that even a great solution can be useless if it isn’t solving the right problem.
@@ -80,7 +83,7 @@ I designed a pneumatic compliance system to take up variation in the lumber and 
 
 [Watch the combined tool move from joint to joint on the framing table](../framing-test.mp4)
 
-## Final design & results
+## Final Design & Results
 
 ### From framing to sheathing
 
