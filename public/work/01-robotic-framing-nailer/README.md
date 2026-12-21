@@ -56,17 +56,21 @@ Rather than trying to design all three modules into a perfect solution right awa
 
 ![capability testing](assumptiontest.webp) 
 
-### Capability Experiments
+### Module Development
 
 With the required capabilities defined, I started by designing and testing the modules that were the most critical and had the highest risk of failing. 
 
-I went through capability experiments to test my assumptions and went through iterative design cycles when I learned something new that required me to modify my design. 
+I went through various capability experiments to test my assumptions and went through iterative design cycles when I learned something new that required me to modify my design. 
 
-#### Testing the joint
+#### Nail Gun Module v1
 
-[Describe the assumption you tested with the nailer and fixture. What did you change between trials, and what did you look for at the joint?]
+In the first version of the nailgun design, I designed the mounting mechanism for the nailgun with a linear rail and carriage to allow for linear movement on the axis of where the nail shoots. I used an oversized pneumatic cylinder so that I could vary the force at which the nailgun pushed on the frame in order to close the gap, but not to overcome the frictional force from the aluminum gripper. While a nail gun safety is not typically used in automated nailing setups, I chose to use one for peace of mind and the fact that pushing the nail gun up against the frame had a functional advantage of helping close the gaps between the lumber. This version also has the cylinder inline with the nail gun, with the expectation that the cylinder used would be sized correctly and replaced parallel to the nail gun in the final product. 
 
-![A framing nailer lined up with a clamped timber joint on the test table](joint-test.webp)
+I tested this module by using an old gripper design that had been decomissioned, and an aluminium extrusion frame out of existing parts we had. This frame while overbuilt, made it easy to later add on the first flushing module for testing, and was later refined to a move apropriate size. 
+
+The nailgun carriage was a cheap test as it was just watercut plates that were drilled and tapped by myself. 
+
+![CAD model of the framing tool and its mounting structure](tool-cad.webp)
 
 ### Fitting both tools on one wrist
 
@@ -75,7 +79,6 @@ I designed a pneumatic compliance system to take up variation in the lumber and 
 - [Explain which part moves when the tool contacts the timber.]
 - [Describe how you kept the gripper clear of the nailer during a pickup.]
 
-![CAD model of the framing tool and its mounting structure](tool-cad.webp)
 
 ### Running the tool on the robot
 
