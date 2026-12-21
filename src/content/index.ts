@@ -13,6 +13,7 @@ export type ProjectMedia = Asset & { name: string };
 
 export type StoryRow = {
   heading: string;
+  headingLevel: 3 | 4;
   copy: (string | string[])[];
   media: ProjectMedia[];
   stack?: boolean;

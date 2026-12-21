@@ -62,7 +62,7 @@ With the required capabilities defined, I started by designing and testing the m
 
 I went through capability experiments to test my assumptions and went through iterative design cycles when I learned something new that required me to modify my design. 
 
-### Testing the joint
+#### Testing the joint
 
 [Describe the assumption you tested with the nailer and fixture. What did you change between trials, and what did you look for at the joint?]
 

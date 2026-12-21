@@ -116,14 +116,15 @@ export function ProjectDetail({ project }: { project: Project }) {
       {project.sections.map((section, i) => (
         <section className="story-section" key={ids[i]} id={ids[i]}>
           <h2>{section.title}</h2>
-          {section.rows.map(({ heading, copy, media, stack }, j) => {
+          {section.rows.map(({ heading, headingLevel, copy, media, stack }, j) => {
+            const Heading = headingLevel === 4 ? 'h4' : 'h3';
             const stacked = stack && media.every(asset => !asset.video);
             const split = copy.length > 0 && (stacked || (media.length === 1 && !media[0].video));
             return (
               <div className={split ? 'story-row paired' : 'story-row'} key={j}>
                 {(heading || copy.length > 0) && (
                   <div className="story-copy">
-                    {heading && <h3>{heading}</h3>}
+                    {heading && <Heading>{heading}</Heading>}
                     {copy.map((block, k) => Array.isArray(block)
                       ? <ul key={k}>{block.map((item, n) => <li key={n}>{item}</li>)}</ul>
                       : <p key={k}>{block}</p>)}

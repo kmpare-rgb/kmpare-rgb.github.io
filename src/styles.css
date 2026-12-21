@@ -64,7 +64,9 @@
 .story-row + .story-row { margin-top: var(--gutter); }
 .story-copy { max-width: 72ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.68; color: #344959; }
 .story-copy h3 { color: var(--ink); font-size: clamp(23px, 2.1vw, 30px); line-height: 1.18; letter-spacing: -.03em; }
+.story-copy h4 { color: var(--ink); font-size: clamp(20px, 1.65vw, 24px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
 .story-copy > * + * { margin-top: 1em; }
+.story-copy h4 + * { margin-top: .65em; }
 .story-copy ul { list-style: disc; padding-left: 1.25em; }
 .story-copy li + li { margin-top: .5em; }
 .story-copy li::marker { color: var(--accent); }

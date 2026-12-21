@@ -72,8 +72,8 @@ function readProject(folder) {
     return { src, name, small, alt, video, poster };
   }
 
-  function startRow(heading = '') {
-    row = { heading, copy: [], media: [] };
+  function startRow(heading = '', headingLevel = 3) {
+    row = { heading, headingLevel, copy: [], media: [] };
     section.rows.push(row);
   }
 
@@ -91,6 +91,8 @@ function readProject(folder) {
       if (!asset) summary = (summary + ' ' + line).trim();
       else if (!hero && !asset.video) hero = asset;
       else fail('Place one cover image before the first ## heading.');
+    } else if (line.startsWith('#### ')) {
+      startRow(line.slice(5).trim(), 4);
     } else if (line.startsWith('### ')) {
       startRow(line.slice(4));
     } else if (asset) {
