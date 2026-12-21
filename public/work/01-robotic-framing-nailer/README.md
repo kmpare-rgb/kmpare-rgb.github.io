@@ -58,31 +58,39 @@ Rather than trying to design all three modules into a perfect solution right awa
 
 ### Module Development
 
-With the required capabilities defined, I started by designing and testing the modules that were the most critical and had the highest risk of failing. 
+With the required capabilities defined, I started by developing and testing the modules with the most critical functions and the highest risk of failure.
 
-I went through various capability experiments to test my assumptions and went through iterative design cycles when I learned something new that required me to modify my design. 
+I used a series of capability experiments to test my assumptions. As I learned what worked and what needed to change, I revised the designs and tested them again.
 
-#### Nail Gun Module v1
+#### Nail Gun Module
+For the first version of the nail gun module, I mounted the nail gun on a linear rail and carriage, allowing it to move along the direction of the nail. An oversized pneumatic cylinder let me adjust how much force the nailgun applied to the frame. My goal was to use enough force to close gaps between the lumber without overcoming the friction holding the stud in the aluminum gripper.
 
-In the first version of the nailgun design, I designed the mounting mechanism for the nailgun with a linear rail and carriage to allow for linear movement on the axis of where the nail shoots. I used an oversized pneumatic cylinder so that I could vary the force at which the nailgun pushed on the frame in order to close the gap, but not to overcome the frictional force from the aluminum gripper. While a nail gun safety is not typically used in automated nailing setups, I chose to use one for peace of mind and the fact that pushing the nail gun up against the frame had a functional advantage of helping close the gaps between the lumber. This version also has the cylinder inline with the nail gun, with the expectation that the cylinder used would be sized correctly and replaced parallel to the nail gun in the final product. 
+I also chose to retain the nailgun’s safety mechanism. This gave me peace of mind, while pressing the nail gun against the frame also served the purpose of helping close gaps between the members.
 
-I tested this module by using an old gripper design that had been decomissioned, and an aluminium extrusion frame out of existing parts we had. This frame while overbuilt, made it easy to later add on the first flushing module for testing, and was later refined to a move apropriate size. 
+For the first prototype, I positioned the cylinder inline with the nailgun. Once I determined the required cylinder size, I replaced it with a properly sized cylinder mounted parallel to the nailgun in the final design.
 
-The nailgun carriage was a cheap test as it was just watercut plates that were drilled and tapped by myself. 
+To test the module, I reused a decommissioned gripper and built a frame from aluminum extrusion we already had. The frame was overbuilt, but it made it easy to add the first flushing module for testing. I later refined it to a more appropriate size.
+
+The nailgun carriage was a quick, low-cost way to test the concept: it consisted of waterjet-cut plates that I drilled and tapped myself.
 
 ![CAD model of the framing tool and its mounting structure](tool-cad.webp)
 
-### Fitting both tools on one wrist
+![Comparison](Nailgunmodule.webp)
+
+#### Flushing Module
 
 I designed a pneumatic compliance system to take up variation in the lumber and close gaps before fastening.
 
 - [Explain which part moves when the tool contacts the timber.]
 - [Describe how you kept the gripper clear of the nailer during a pickup.]
 
+![pushdown](pushdownv2.webp)
 
-### Running the tool on the robot
+#### Gripper Module
 
 [Walk through one cycle in the video. Point out when the gripper engages, how the joint is aligned and what triggers the nailer.]
+
+![oldhershot](nailer.webp)
 
 [Watch the combined tool move from joint to joint on the framing table](../framing-test.mp4)
 
