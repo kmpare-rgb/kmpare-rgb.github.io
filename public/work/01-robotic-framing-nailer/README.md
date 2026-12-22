@@ -85,18 +85,18 @@ The flushing module ensures that the top surfaces of the studs and plates are fl
 
 We assemble walls crown up, meaning the natural curvature of each plate faces upward, leaving a gap between the plate and the fabrication table. With both ends resting on the table, the plate behaves like a simply supported beam. As the point of application moves closer to either end, the force required to correct the crown increases substantially.
 
-![](PlateCrown.webp)
+![Platediagram](PlateCrown.webp)
 
 To address this challenge, I drew inspiration from two manual framing techniques.
 - On-site framing: Framers often use their body weight to flatten crowned lumber against the assembly surface. Replicating this technique pneumatically would require sizing the actuator for the worst-case loading condition near the ends of the plate.
 - Prefabricated framing: When assembling walls on elevated tables, framers can instead lift the stud to meet the height of the crowned plate.
-![](FramerTop.webp)
+![Framerpic](FramerTop.webp)
 
 My design combines both techniques by taking advantage of the existing backlash in the positioning table's gearbox.
 
 With the gripper holding the stud in position, the pneumatic cylinder presses the crowned plate downward. As resistance increases, the backlash allows the table to shift slightly relative to the gripper until the pushdown mechanism contacts both surfaces. This brings the stud and plate flush without requiring the cylinder to overcome the full resistance of the crowned plate.
 
-[](../FlushVid.mp4)
+[Video of the technique](../FlushVid.mp4)
 
 #### Gripper Module
 
