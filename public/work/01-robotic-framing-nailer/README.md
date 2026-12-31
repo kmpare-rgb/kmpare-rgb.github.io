@@ -122,19 +122,38 @@ Although the long-term goal is to use a single integrated tool for both pick-and
 
 *For a more detailed look at the mechanical design, prototyping, experimental validation, and robotic integration, see my [Fixed-jaw pneumatic parallel gripper](/projects/fixed-jaw-pneumatic-parallel-gripper/) project.*
 
-## Final Design & Results
+## Final Integration
 
-### From framing to sheathing
+### Mechanical & Pneumatic Integration
 
-[Explain which operations you demonstrated with the finished tool and which steps were handled separately. Describe how you checked nail placement or joint gaps.]
+With the three modules developed, I integrated them into a single end effector using an aluminum extrusion frame. I chose a modular frame for this iteration to simplify modifications and accommodate changes as I continued testing the system.
 
-![Robot reaching across the angled framing jig](cell.webp)
-![Robot working over the face of a sheathed panel](sheathing.webp)
+I also integrated the pneumatic controls, incorporating adjustable flow controls for cylinder actuation and a dedicated pressure regulator for the nail gun. I designed and 3D printed custom mounting brackets to organize the pneumatic components and end caps to prevent sawdust accumulation within the extrusions.
 
-### Finished panels
+![Image of the fully assembled end effector](NailgunHero.webp)
 
-- [Give the number and type of panels completed in the trial.]
-- [Report a measured result and how you checked it. If you did not measure it, describe one visible outcome and one limitation.]
+One of the integration challenges was working within the limited number of independently controlled pneumatic circuits available through the robot's existing quick-change interface. This required several compromises in the initial pneumatic configuration, which would later influence the fastening consistency of the tool.
 
-![Sheathed panel supported on the jig](panel.webp)
-![Completed wall panels stacked in the shop](panels.webp)
+### Robot Programming & Workflow
+
+Using RoBIM's simulation software, I developed the functions required to align and fasten studs based on reference frames within the digital wall assembly. These functions are converted into ABB RAPID code for execution on the industrial robot.
+
+The initial automated workflow utilizes three interchangeable end effectors:
+
+- **Pneumatic gripper:** Picks and places the lumber onto the fabrication jig.
+- **Integrated framing nailer:** Aligns the studs, brings the members flush, and performs initial fastening.
+- **Independent nailgun:** Completes the remaining fastening operations on built-up members.
+
+[Video of the robotic framing process]
+
+This approach allowed me to develop and validate the underlying framing capabilities without introducing the additional mechanical complexity of a single multifunctional tool.
+
+### Results & Future Development
+
+The integrated prototype demonstrated the principal mechanical capabilities required to automate the framing process.
+
+During final testing, I identified inconsistencies in nail penetration and firing behaviour. While the previous prototype had performed more consistently, the revised design highlighted the importance of dynamic loading, system rigidity, and actuator sequencing during fastening.
+
+This reinforced the value of evaluating mechanical designs within their complete operating system, rather than validating each component exclusively under isolated conditions.
+
+The next stage of development is to improve fastening repeatability and consolidate the three end effectors into a single multifunctional tool, reducing tool changes and simplifying the overall framing workflow.
