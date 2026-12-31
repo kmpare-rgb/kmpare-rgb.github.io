@@ -144,7 +144,7 @@ The initial automated workflow utilizes three interchangeable end effectors:
 - **Integrated framing nailer:** Aligns the studs, brings the members flush, and performs initial fastening.
 - **Independent nailgun:** Completes the remaining fastening operations on built-up members.
 
-[Video of the robotic framing process]
+[Video of the robotic framing process](../FramingVid.mp4)
 
 This approach allowed me to develop and validate the underlying framing capabilities without introducing the additional mechanical complexity of a single multifunctional tool.
 
