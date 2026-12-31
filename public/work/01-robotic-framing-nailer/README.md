@@ -104,13 +104,13 @@ The original gripper-nailer design used two SCHUNK JGP-P 125-1 grippers with cus
 
 Rather than designing around another commercial gripper, I wanted to determine whether a single custom-designed pneumatic gripper could provide the required capabilities at a significantly lower cost.
 
-[Image of original gripper-nailer]
+![Image of original gripper-nailer](OriginalGripper.webp)
 
 I chose a fixed-jaw parallel gripper over the original self-centering configuration. By pulling the lumber against a consistent datum and positioning the nailgun ¾ inch from that datum, the tool could maintain the correct initial fastening location for single, double, and triple studs.
 
 I increased the stroke to 4 inches to accommodate variations in lumber geometry and incorporated cone-point M6 set screws into the gripping surfaces to reduce reliance on friction.
 
-[CAD model of custom gripper]
+![Plates](GripperPlates.webp)
 
 I designed and fabricated the prototype using waterjet-cut aluminum plates, which I drilled, counterbored, and tapped myself. After experimentally evaluating its ability to resist off-center loads and rotational moments, I used topology optimization and FEA to reduce its mass by approximately 30%.
 
@@ -118,7 +118,7 @@ The resulting gripper had a hardware cost of approximately $700 CAD, a 4-inch st
 
 Although the long-term goal is to use a single integrated tool for both pick-and-place and fastening, we chose to use separate end effectors for the initial automated workflow to reduce integration complexity.
 
-[Image of finished gripper]
+![Image of finished gripper](GripperV2.webp)
 
 *For a more detailed look at the mechanical design, prototyping, experimental validation, and robotic integration, see my Robotic Lumber Gripper project.*
 
