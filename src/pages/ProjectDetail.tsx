@@ -1,6 +1,37 @@
-import { useEffect, useRef, useState } from 'react';
+import { createElement, useEffect, useRef, useState, type ReactNode } from 'react';
 import { projects, assetUrl, preview, previewQuery, projectUrl, type Asset, type Project, type ProjectMedia, type PhotoSize } from '../content';
 import { measuredWidth, Settings, SizeControls, sizeLine, sizeStyle } from '../components/PhotoSizing';
+
+// Render the supported inline Markdown without injecting HTML.
+function renderInline(text: string, allowLinks = true): ReactNode[] {
+  const pattern = /`([^`\n]+)`|\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*\*([^*\n]+)\*\*\*|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;
+  const result: ReactNode[] = [];
+  let end = 0;
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index!;
+    if (index > end) result.push(text.slice(end, index));
+    const [, code, label, url, boldItalic, bold, italic] = match;
+    if (code !== undefined) result.push(createElement('code', { key: index }, code));
+    else if (label !== undefined) {
+      // Accept ordinary links and internal paths; reject executable/ambiguous URLs.
+      const safe = !/[\u0000-\u0020\u007f\\]/.test(url) && !url.startsWith('//') &&
+        (!/^[a-z][a-z\d+.-]*:/i.test(url) || /^(https?:\/\/|mailto:|tel:)/i.test(url));
+      if (allowLinks && safe) {
+        const href = url.startsWith('/') ? assetUrl(url) : url;
+        result.push(createElement('a', { key: index, href }, renderInline(label, false)));
+      } else result.push(match[0]);
+    } else if (boldItalic !== undefined) {
+      result.push(createElement('strong', { key: index }, createElement('em', null, renderInline(boldItalic, allowLinks))));
+    } else if (bold !== undefined) {
+      result.push(createElement('strong', { key: index }, renderInline(bold, allowLinks)));
+    } else if (italic !== undefined) {
+      result.push(createElement('em', { key: index }, renderInline(italic, allowLinks)));
+    }
+    end = index + match[0].length;
+  }
+  if (end < text.length) result.push(text.slice(end));
+  return result;
+}
 
 function LoopVideo({ clip }: { clip: Asset }) {
   const player = useRef<HTMLVideoElement>(null);
@@ -124,10 +155,10 @@ export function ProjectDetail({ project }: { project: Project }) {
               <div className={split ? 'story-row paired' : 'story-row'} key={j}>
                 {(heading || copy.length > 0) && (
                   <div className="story-copy">
-                    {heading && <Heading>{heading}</Heading>}
+                    {heading && <Heading>{renderInline(heading)}</Heading>}
                     {copy.map((block, k) => Array.isArray(block)
-                      ? <ul key={k}>{block.map((item, n) => <li key={n}>{item}</li>)}</ul>
-                      : <p key={k}>{block}</p>)}
+                      ? <ul key={k}>{block.map((item, n) => <li key={n}>{renderInline(item)}</li>)}</ul>
+                      : <p key={k}>{renderInline(block)}</p>)}
                   </div>
                 )}
                 {media.length > 0 && (

@@ -60,7 +60,8 @@ function readProject(folder) {
     if (!match) return;
     const [, image, alt, name] = match;
     const video = /\.(mp4|webm)$/i.test(name);
-    if (!video && (!image || !/\.(webp|jpe?g|png|avif|gif)$/i.test(name)))
+    if (!image && !video) return; // Ordinary hyperlinks are inline text, not media.
+    if (!video && !/\.(webp|jpe?g|png|avif|gif)$/i.test(name))
       fail('Expected an image or video in ' + line);
     const src = path.posix.join('work', folder, name);
     if (!src.startsWith('work/') || !fs.existsSync('public/' + src))

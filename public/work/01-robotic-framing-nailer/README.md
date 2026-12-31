@@ -120,7 +120,7 @@ Although the long-term goal is to use a single integrated tool for both pick-and
 
 ![Image of finished gripper](GripperV2.webp)
 
-*For a more detailed look at the mechanical design, prototyping, experimental validation, and robotic integration, see my Robotic Lumber Gripper project.*
+*For a more detailed look at the mechanical design, prototyping, experimental validation, and robotic integration, see my [Fixed-jaw pneumatic parallel gripper](/projects/fixed-jaw-pneumatic-parallel-gripper/) project.*
 
 ## Final Design & Results
 

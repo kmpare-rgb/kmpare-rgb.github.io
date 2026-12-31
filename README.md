@@ -9,7 +9,7 @@
 3. Move an image or clip by cutting its entire line and pasting it after the paragraph it illustrates. Give each item its own line. Add a blank line between paragraphs.
 4. Commit the change. Updates to main build and publish automatically via GitHub Pages.
 
-The first image appears beside the title and on the project card. The short paragraph above it supplies the summary for both. Keep the three headings that start with `##`. Use `###` for a subsection, `####` for each smaller heading within it and `- ` for bullets. Return to `###` to start the next subsection. Replace bracketed writing prompts with your own words. They appear on the live site until you replace them.
+The first image appears beside the title and on the project card. The short paragraph above it supplies the summary for both. Keep the three headings that start with `##`. Use `###` for a subsection, `####` for each smaller heading within it and `- ` for bullets. Return to `###` to start the next subsection. Within project paragraphs, list items and subsection headings, use `*italics*`, `**bold**`, `***bold italics***`, `` `inline code` `` or `[link text](URL)`. Link to another portfolio project with `/projects/its-slug/`. Replace bracketed writing prompts with your own words. They appear on the live site until you replace them.
 
 ### Example
 

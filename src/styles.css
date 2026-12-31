@@ -70,6 +70,11 @@
 .story-copy ul { list-style: disc; padding-left: 1.25em; }
 .story-copy li + li { margin-top: .5em; }
 .story-copy li::marker { color: var(--accent); }
+.story-copy em { font-style: italic; }
+.story-copy strong { font-weight: 700; }
+.story-copy a { color: #075f9b; text-decoration: underline; text-underline-offset: .15em; }
+.story-copy a:hover { color: #00487e; }
+.story-copy code { font-family: ui-monospace, monospace; font-size: .9em; overflow-wrap: anywhere; }
 .story-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; align-items: center; }
 .story-media.stacked { display: flex; flex-direction: column; min-width: 0; }
 .story-row:not(.paired) .story-copy + .story-media { margin-top: 26px; }
