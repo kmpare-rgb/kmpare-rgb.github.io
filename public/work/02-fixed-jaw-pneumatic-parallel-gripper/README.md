@@ -7,7 +7,7 @@ tools: DFMA, FEA, Waterjet cutting, Machining
 
 I designed and built a 1,200 N pneumatic gripper with a 4-inch stroke for handling timber framing components.
 
-![A machined gripper component showing the drilled hole pattern](GripperV2.webp)
+![Assembled fixed-jaw pneumatic gripper](GripperV2.webp)
 
 
 ## Highlights
@@ -18,10 +18,18 @@ I designed and built one gripper to handle single, double and triple studs.
 - **4 in stroke** The jaws travel nearly four times as far. The actuator delivers about 1,200 N at 100 psi.
 - **30% less mass** I removed material from the prototype using topology optimization and FEA.
 
-![Assembled fixed-jaw pneumatic gripper](../01-robotic-framing-nailer/GripperV2.webp)
-![Original assembly with two commercial grippers](../01-robotic-framing-nailer/OriginalGripper.webp)
-![Waterjet-cut plates for the prototype](../01-robotic-framing-nailer/GripperPlates.webp)
-![Machining a gripper plate on the drill press](drill-press.webp)
+![Assembled fixed-jaw pneumatic gripper](GripperV2.webp)
+![Fixed-jaw gripper on the robot](GripperHeroShot.webp)
+[Robot picking and placing lumber on the framing jig](PickandPlace.mp4)
+![Nail positions for four stud configurations](NailPattern.webp)
+![Cone-point set screws on the gripping face](GripperSpike.webp)
+![Testing the grip under an off-center load](FailMoment.webp)
+![Topology optimization of the support](Topology.webp)
+![Waterjet-cut aluminum plates before assembly](GripperPlates.webp)
+![Drilling a gripper plate](drill-press.webp)
+![Calibrating the tool center point](Calibration.webp)
+![Simulated pick-and-place motion](Simulator.webp)
+![Original assembly with two commercial grippers](OriginalGripper.webp)
 
 ## The Task
 
@@ -39,7 +47,7 @@ Although the design worked for single studs, its 26 mm stroke assumed that the l
 
 The design also relied on friction between the aluminum fingers and the lumber, requiring approximately 1,400 N of clamping force from each gripper.
 
-![Image of original gripper assembly](OriginalGripper.webp)
+![Original assembly with two commercial grippers](OriginalGripper.webp)
 
 Rather than developing another solution around commercial grippers, I decided to challenge three assumptions behind the original design:
 
@@ -53,11 +61,11 @@ The original design used a self-centering gripper with a nail gun positioned alo
 
 I instead chose a fixed-jaw parallel gripper, which pulls the lumber against a consistent datum. By positioning the nail gun ¾ inch from that datum, the tool could maintain the correct initial fastening location regardless of whether it was gripping a single, double, or triple stud, as well as stud assemblies with perpendicular backing.
 
-![NailPattern](NailPattern.webp)
+![Nail positions for four stud configurations](NailPattern.webp)
 
 I increased the stroke to 4 inches, providing significantly more clearance for approaching lumber that had shifted or deviated from its expected geometry.
 
-![CAD Of fixed-jaw gripper configurations](GripperHeroShot.webp)
+![Fixed-jaw gripper on the robot](GripperHeroShot.webp)
 
 ### Designing and Building the Prototype
 
@@ -67,13 +75,13 @@ I considered several manufacturing methods, including CNC machining, welding, an
 
 Instead, I designed a bolted aluminum plate assembly that minimized weight and allowed individual components to be easily modified or replaced. I fabricated the prototype by drilling, counterboring, and tapping the waterjet-cut plates myself.
 
-![DrillPress](drill-press.webp)
+![Drilling a gripper plate](drill-press.webp)
 
 To reduce the reliance on friction, I incorporated M6 cone-point set screws into the gripping surfaces. These act as small spikes that embed into the lumber, helping resist sliding and rotation.
 
 I selected a pneumatic cylinder capable of producing approximately 1,200 N of force at 100 psi and increased the width of the gripping surfaces to improve resistance to rotational moments.
 
-![Spike](GripperSpike.webp)
+![Cone-point set screws on the gripping face](GripperSpike.webp)
 
 ### Experimental Validation
 
@@ -83,7 +91,7 @@ I conducted a series of physical experiments to evaluate the loads and moments t
 
 The initial results supported the feasibility of replacing the original dual-gripper configuration with a single custom-designed gripper.
 
-![Images or video of off-center load testing](FailMoment.webp)
+![Testing the grip under an off-center load](FailMoment.webp)
 
 ### Structural Optimization
 
@@ -93,9 +101,9 @@ Through this process, I reduced the mass of the gripper by approximately 30%.
 
 I also revisited the design from a manufacturing perspective, reducing the number of required counterbores to simplify fabrication and reduce machining time.
 
-![topology result](Topology.webp)
+![Topology optimization of the support](Topology.webp)
 
-![Plates Layed out](GripperPlates.webp)
+![Waterjet-cut aluminum plates before assembly](GripperPlates.webp)
 
 ## Final Integration
 
@@ -107,12 +115,12 @@ For previous end effectors, we had determined the tool center point (TCP) direct
 
 I calibrated the TCP directly on the physical tool to account for discrepancies between the CAD model and the assembled end effector.
 
-![TCP Calibration](Calibration.webp)
+![Calibrating the tool center point](Calibration.webp)
 
 I then learned to use the simulation software and reference frame system at RoBIM Technologies Inc. to develop the functions required to pick and place studs on the framing jig. These functions were converted into ABB RAPID code for execution on the industrial robot.
 
-![simulator screenshot](Simulator.webp)
-![Video of robotic lumber pick-and-place](PickandPlace.mp4)
+![Simulated pick-and-place motion](Simulator.webp)
+[Robot picking and placing lumber on the framing jig](PickandPlace.mp4)
 
 ### The Result
 

@@ -63,7 +63,7 @@ Use `###` for a subsection, `####` for a smaller heading and `- ` for bullets. I
 [Watch the second pickup test](pickup.mp4)
 ```
 
-Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. The next paragraph after a photo starts a new row.
+Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. In brief projects, the next paragraph after a photo starts a new row.
 
 ### Previewing photo sizes and crops
 
@@ -71,10 +71,10 @@ Add `?crop` to the end of a page URL, before any # section link. Start with [Pro
 
 - On Home and Projects, adjust the cover width, height and crop position. Both cards share the saved settings.
 - Choose **Resize project photos** or open a project with `?crop`. Select a photo, adjust its width as a percentage of its column and choose a height. **Auto height** keeps the original proportions. A fixed height crops to fill the frame. The full photo still opens on click outside preview.
-- Select **Match widths** to apply the selected width to other photos in the same row or stack. **Done** hides the panel. Select any photo to reopen it.
+- Select **Match widths** to apply the selected width to other photos in the same gallery, row or stack. **Done** hides the panel. Select any photo to reopen it.
 - Before reloading or leaving the page, choose **Copy settings** and **Edit README**. Paste the lines inside the header below `tools`, replacing matching keys, then commit. The project photo editor copies all changed photo sizes together. Save cover settings separately. **How to save** shows the exact lines.
 
-For example, these settings keep the lower edge of the cover visible, resize the project card image and give both stacked images equal widths.
+For example, these settings keep the lower edge of the cover visible, resize the project card image and give both gallery images equal widths.
 
 ```yaml
 crop: bottom
@@ -87,9 +87,11 @@ Remove a size line to restore the original layout. Widths range from 10% to 100%
 
 ### Photo layout
 
-One photo sits beside its text on desktop. For two photos, the space between the image lines controls the layout.
+In full reports, the photos under each heading share a gallery in the order listed. A new heading or a full-width video ends that group. Text flows beside the photos on desktop and continues across the page below them. On phones, the photos follow the heading. Use descriptive image text for the centered captions.
 
-- **Stacked beside the text** — Leave a blank line between the photos, as in [Function & Risk Breakdown](public/work/01-robotic-framing-nailer/README.md#function--risk-breakdown). On phones, both photos appear below the text.
+Inside a brief project's **Design notes**, the space between two image lines controls their layout.
+
+- **Stacked beside the text** — Leave a blank line between the photos. On phones, both photos appear below the text.
 - **Side by side below the text** — Put the photos on consecutive lines. They wrap when space is limited.
 
 ```md
@@ -98,9 +100,9 @@ One photo sits beside its text on desktop. For two photos, the space between the
 ![Capability testing](assumptiontest.webp)
 ```
 
-The text inside image and video links describes the media for accessibility. It also supplies the caption in the overview gallery.
+The text inside image and video links describes the media for accessibility. It also supplies the caption in the overview and report galleries.
 
-Use WebP, JPG, PNG, AVIF or GIF for pictures. An optional smaller copy named `fixture-small.webp` loads inline while the original opens on click. Use an H.264 MP4 or WebM for video. Add a still named `pickup-poster.webp` beside `pickup.mp4` to give the clip a preview. Clips loop muted while visible, with playback controls. Visitors who prefer reduced motion can start them manually. The first two projects share [one video](public/work/framing-test.mp4) using `../framing-test.mp4`.
+Use WebP, JPG, PNG, AVIF or GIF for pictures. An optional smaller copy named `fixture-small.webp` loads inline while the original opens on click. Use an H.264 MP4 or WebM for video. Add a still named `pickup-poster.webp` beside `pickup.mp4` to give the clip a preview. Clips loop muted while visible, with playback controls. Visitors who prefer reduced motion can start them manually. A shared video in the parent folder can be linked with `../framing-test.mp4`.
 
 ## Order and new projects
 

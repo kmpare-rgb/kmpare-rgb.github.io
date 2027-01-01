@@ -113,13 +113,15 @@ function readProject(folder) {
     } else if (line.startsWith('### ')) {
       startRow(line.slice(4));
     } else if (asset) {
-      if (!row) startRow();
-      // A blank line between photos requests a stack instead of a gallery.
-      if (row.media.length && !lines[i - 1]) row.stack = true;
+      // In reports, collect a subsection's photos even when paragraphs separate
+      // them. A video stays in the reading order and starts a fresh block.
+      if (!row || (!brief && asset.video && (row.copy.length || row.media.length))) startRow();
+      if (brief && row.media.length && !lines[i - 1]) row.stack = true;
       row.media.push(asset);
+      if (!brief && asset.video) row = undefined;
     } else {
       if (line.startsWith('![')) fail('Check image syntax on ' + line);
-      if (!row || row.media.length) startRow();
+      if (!row || (brief && row.media.length)) startRow();
       if (line.startsWith('- ')) {
         const last = row.copy.at(-1);
         if (Array.isArray(last)) last.push(line.slice(2));

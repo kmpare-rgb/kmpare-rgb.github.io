@@ -75,16 +75,16 @@ function LoopVideo({ clip }: { clip: Asset }) {
   );
 }
 
-function ProjectOverview({ project, photo, clearSelection }: {
-  project: Project;
-  photo: (image: ProjectMedia, cover: boolean) => ReactNode;
+type GalleryProps = {
+  slides: ProjectMedia[];
+  photo: (image: ProjectMedia, cover: boolean, group: ProjectMedia[]) => ReactNode;
   clearSelection: () => void;
-}) {
-  const { highlights, hero, sections, brief } = project;
+  report?: boolean;
+  label?: string;
+};
+
+function Gallery({ slides, photo, clearSelection, report = false, label = 'Project gallery' }: GalleryProps) {
   const [index, setIndex] = useState(0);
-  const extras = brief ? sections.flatMap(s => s.rows.flatMap(row => row.media)) : [];
-  const slides = [...highlights.media, hero, ...extras]
-    .filter((item, i, all) => all.findIndex(a => a.src === item.src) === i);
   const current = slides[index];
   const count = slides.length;
   const strip = useRef<HTMLDivElement>(null);
@@ -118,41 +118,51 @@ function ProjectOverview({ project, photo, clearSelection }: {
   }
 
   return (
+    <figure className={report ? 'report-gallery' : 'gallery'} aria-label={label}>
+      <div className="gallery-stage">
+        {current.video ? <LoopVideo key={current.src} clip={current} /> : photo(current, !report, report ? slides : [])}
+      </div>
+      <figcaption className="gallery-controls">
+        {count > 1 && <button type="button" aria-label="Previous image or video" onClick={() => show(index - 1)}>←</button>}
+        <span aria-live="polite" aria-atomic="true">{current.alt}</span>
+        {count > 1 && <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>}
+      </figcaption>
+      {!report && count > 1 && (
+        <div className={extra ? 'gallery-strip scrollable' : 'gallery-strip'} ref={strip}
+          role="group" aria-label="Gallery thumbnails" onScroll={syncScrollBar}>
+          {slides.map((slide, i) => (
+            <button type="button" key={slide.src} aria-label={'Show ' + slide.alt}
+              aria-pressed={i === index} onClick={() => show(i)}>
+              {(!slide.video || slide.poster) &&
+                <img alt="" src={assetUrl(slide.poster || slide.small || slide.src)} decoding="async" loading="lazy" />}
+              {slide.video && <span aria-hidden="true">▶</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      {!report && extra > 0 && (
+        <input type="range" aria-label="Scroll thumbnails" className="gallery-scroll" ref={scrollBar}
+          min={0} max={extra} defaultValue={0}
+          style={{ '--handle': (700 / count) + '%' } as CSSProperties}
+          onChange={event => scrollToThumbnail(event.currentTarget.valueAsNumber)} />
+      )}
+    </figure>
+  );
+}
+
+function ProjectOverview({ project, photo, clearSelection }: Pick<GalleryProps, 'photo' | 'clearSelection'> & { project: Project }) {
+  const { highlights, hero, sections, brief } = project;
+  const extras = brief ? sections.flatMap(s => s.rows.flatMap(row => row.media)) : [];
+  const slides = [...highlights.media, hero, ...extras]
+    .filter((item, i, all) => all.findIndex(a => a.src === item.src) === i);
+  return (
     <header className="overview">
       <div className="overview-title">
         <p className="story-category">{project.category}</p>
         <h1>{project.title}</h1>
         <p className="story-intro">{highlights.intro || project.summary}</p>
       </div>
-      <figure className="gallery" aria-label="Project gallery">
-        <div className="gallery-stage">
-          {current.video ? <LoopVideo key={current.src} clip={current} /> : photo(current, true)}
-        </div>
-        <figcaption className="gallery-controls">
-          {count > 1 && <button type="button" aria-label="Previous image or video" onClick={() => show(index - 1)}>←</button>}
-          <span aria-live="polite" aria-atomic="true">{current.alt}</span>
-          {count > 1 && <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>}
-        </figcaption>
-        {count > 1 && (
-          <div className={extra ? 'gallery-strip scrollable' : 'gallery-strip'} ref={strip}
-            role="group" aria-label="Gallery thumbnails" onScroll={syncScrollBar}>
-            {slides.map((slide, i) => (
-              <button type="button" key={slide.src} aria-label={'Show ' + slide.alt}
-                aria-pressed={i === index} onClick={() => show(i)}>
-                {(!slide.video || slide.poster) &&
-                  <img alt="" src={assetUrl(slide.poster || slide.small || slide.src)} decoding="async" />}
-                {slide.video && <span aria-hidden="true">▶</span>}
-              </button>
-            ))}
-          </div>
-        )}
-        {extra > 0 && (
-          <input type="range" aria-label="Scroll thumbnails" className="gallery-scroll" ref={scrollBar}
-            min={0} max={extra} defaultValue={0}
-            style={{ '--handle': (700 / count) + '%' } as CSSProperties}
-            onChange={event => scrollToThumbnail(event.currentTarget.valueAsNumber)} />
-        )}
-      </figure>
+      <Gallery slides={slides} photo={photo} clearSelection={clearSelection} />
       <div className="overview-details">
         <dl>
           {highlights.items.map(({ label, text }) => (
@@ -245,10 +255,15 @@ export function ProjectDetail({ project }: { project: Project }) {
           <h2>{section.title}</h2>
           {section.rows.map(({ heading, headingLevel, copy, media, stack }, j) => {
             const Heading = headingLevel === 4 ? 'h4' : 'h3';
+            const gallery = !project.brief && media.length > 0 && !media[0].video;
             const stacked = stack && media.every(asset => !asset.video);
             const split = copy.length > 0 && (stacked || (media.length === 1 && !media[0].video));
             return (
-              <div className={split ? 'story-row paired' : 'story-row'} key={j}>
+              <div className={gallery ? 'story-row with-gallery' : split ? 'story-row paired' : 'story-row'} key={j}>
+                {gallery && (
+                  <Gallery report slides={media} label={heading || section.title}
+                    photo={photo} clearSelection={() => select(undefined)} />
+                )}
                 {(heading || copy.length > 0) && (
                   <div className="story-copy">
                     {heading && <Heading>{renderInline(heading)}</Heading>}
@@ -257,7 +272,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                       : <p key={k}>{renderInline(block)}</p>)}
                   </div>
                 )}
-                {media.length > 0 && (
+                {!gallery && media.length > 0 && (
                   <div className={stacked ? 'story-media stacked' : 'story-media'}>
                     {media.map(asset => asset.video
                       ? <LoopVideo key={asset.src} clip={asset} />
@@ -273,7 +288,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   );
 
   return (
-    <article className="container page-content story">
+    <article className={project.brief ? 'container page-content story' : 'container page-content story report'}>
       <nav className="story-links" aria-label="Projects">
         <a href={projectUrl(previous) + previewQuery} title={previous.title}>← Previous project</a>
         <a href={projectUrl(next) + previewQuery} title={next.title}>Next project →</a>

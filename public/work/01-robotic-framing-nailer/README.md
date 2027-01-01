@@ -38,9 +38,9 @@ To handle these challenges, the system needed a certain number of degrees of fre
 
 Overall, this was a fun challenge to tackle: developing an automated solution for building wall panels that would be used in real multi-family homes throughout the city.
 
-![wall1](wallpic1.webp)
+![Wall panel with evenly spaced studs](wallpic1.webp)
 
-![wall2](Wallpic2.webp)
+![Wall panel with varying stud spacing](Wallpic2.webp)
 ## Design Process
 
 ### Defining the Problem
@@ -52,7 +52,7 @@ I spent a lot of time on the shop floor manually framing walls alongside carpent
 
 Building the panels myself helped me understand the intricacies that don’t show up on the drawings. It also gave me a better intuition for the movements and degrees of freedom the automated system would need.
 
-![manual framing](PWManual.webp)
+![Wall panel assembled by hand on the framing table](PWManual.webp)
 
 ### Function & Risk Breakdown
 
@@ -66,9 +66,9 @@ I then assessed and ranked the risks associated with each module. For each one, 
 
 Rather than trying to design all three modules into a perfect solution right away, I focused first on the most critical and highest-risk functions. This allowed me to test my assumptions, learn from the results, and improve each module before integrating it into the final design.
 
-![labelled modules](labeledmodules.webp) 
+![Nail gun, gripper and flushing modules](labeledmodules.webp) 
 
-![capability testing](assumptiontest.webp) 
+![Early framing capability test](assumptiontest.webp) 
 
 ### Module Development
 
@@ -87,24 +87,24 @@ To test the module, I reused a decommissioned gripper and built a frame from alu
 
 The nailgun carriage was a quick, low-cost way to test the concept: it consisted of waterjet-cut plates that I drilled and tapped myself.
 
-![CAD model of the framing tool and its mounting structure](tool-cad.webp)
+![CAD model of the framing tool and mount](tool-cad.webp)
 
-![Comparison](Nailgunmodule.webp)
+![Inline and parallel cylinder layouts](Nailgunmodule.webp)
 
 #### Flushing Module
 
 The flushing module ensures that the top surfaces of the studs and plates are flush before fastening. While mechanically simple, achieving consistent alignment across varying lumber geometries presented a significant design challenge.
 
-![pushdown](pushdownv2.webp)
+![Pushdown cylinder and contact plate](pushdownv2.webp)
 
 We assemble walls crown up, meaning the natural curvature of each plate faces upward, leaving a gap between the plate and the fabrication table. With both ends resting on the table, the plate behaves like a simply supported beam. As the point of application moves closer to either end, the force required to correct the crown increases substantially.
 
-![Platediagram](PlateCrown.webp)
+![Force needed to flatten a crowned plate](PlateCrown.webp)
 
 To address this challenge, I drew inspiration from two manual framing techniques.
 - On-site framing: Framers often use their body weight to flatten crowned lumber against the assembly surface. Replicating this technique pneumatically would require sizing the actuator for the worst-case loading condition near the ends of the plate.
 - Prefabricated framing: When assembling walls on elevated tables, framers can instead lift the stud to meet the height of the crowned plate.
-![Framerpic](FramerTop.webp)
+![Holding the lumber flush with body weight](FramerTop.webp)
 
 My design combines both techniques by taking advantage of the existing backlash in the positioning table's gearbox.
 
@@ -118,13 +118,13 @@ The original gripper-nailer design used two SCHUNK JGP-P 125-1 grippers with cus
 
 Rather than designing around another commercial gripper, I wanted to determine whether a single custom-designed pneumatic gripper could provide the required capabilities at a significantly lower cost.
 
-![Image of original gripper-nailer](OriginalGripper.webp)
+![Original dual-gripper assembly](OriginalGripper.webp)
 
 I chose a fixed-jaw parallel gripper over the original self-centering configuration. By pulling the lumber against a consistent datum and positioning the nailgun ¾ inch from that datum, the tool could maintain the correct initial fastening location for single, double, and triple studs.
 
 I increased the stroke to 4 inches to accommodate variations in lumber geometry and incorporated cone-point M6 set screws into the gripping surfaces to reduce reliance on friction.
 
-![Plates](GripperPlates.webp)
+![Waterjet-cut aluminum plates before assembly](GripperPlates.webp)
 
 I designed and fabricated the prototype using waterjet-cut aluminum plates, which I drilled, counterbored, and tapped myself. After experimentally evaluating its ability to resist off-center loads and rotational moments, I used topology optimization and FEA to reduce its mass by approximately 30%.
 
@@ -132,7 +132,7 @@ The resulting gripper had a hardware cost of approximately $700 CAD, a 4-inch st
 
 Although the long-term goal is to use a single integrated tool for both pick-and-place and fastening, we chose to use separate end effectors for the initial automated workflow to reduce integration complexity.
 
-![Image of finished gripper](GripperV2.webp)
+![Assembled fixed-jaw pneumatic gripper](GripperV2.webp)
 
 *For a more detailed look at the mechanical design, prototyping, experimental validation, and robotic integration, see my [Fixed-jaw pneumatic parallel gripper](/projects/fixed-jaw-pneumatic-parallel-gripper/) project.*
 
