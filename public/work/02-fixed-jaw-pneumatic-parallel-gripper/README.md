@@ -57,7 +57,7 @@ I instead chose a fixed-jaw parallel gripper, which pulls the lumber against a c
 
 I increased the stroke to 4 inches, providing significantly more clearance for approaching lumber that had shifted or deviated from its expected geometry.
 
-![CAD Of fixed-jaw gripper configurations](GripperHeroShot)
+![CAD Of fixed-jaw gripper configurations](GripperHeroShot.webp)
 
 ### Designing and Building the Prototype
 
