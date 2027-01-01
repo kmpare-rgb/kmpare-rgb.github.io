@@ -7,7 +7,7 @@ tools: DFMA, FEA, Waterjet cutting, Machining
 
 I designed and built a 1,200 N pneumatic gripper with a 4-inch stroke for handling timber framing components.
 
-![A machined gripper component showing the drilled hole pattern](jaw.webp)
+![A machined gripper component showing the drilled hole pattern](GripperV2.webp)
 
 
 ## Highlights
@@ -39,7 +39,7 @@ Although the design worked for single studs, its 26 mm stroke assumed that the l
 
 The design also relied on friction between the aluminum fingers and the lumber, requiring approximately 1,400 N of clamping force from each gripper.
 
-[Image of original gripper assembly]
+![Image of original gripper assembly](OriginalGripper.webp)
 
 Rather than developing another solution around commercial grippers, I decided to challenge three assumptions behind the original design:
 
@@ -49,13 +49,15 @@ Rather than developing another solution around commercial grippers, I decided to
 
 ### Choosing a Gripper Configuration
 
-The original design used a self-centering gripper with a nailgun positioned along its centerline. While this worked for single studs, it created limitations when fastening built-up members, where the required nail position was offset from the center of the assembly.
+The original design used a self-centering gripper with a nail gun positioned along its centerline. While this worked for single studs, it created limitations when fastening built-up members, where the required nail position was offset from the center of the assembly.
 
-I instead chose a fixed-jaw parallel gripper, which pulls the lumber against a consistent datum. By positioning the nailgun ¾ inch from that datum, the tool could maintain the correct initial fastening location regardless of whether it was gripping a single, double, or triple stud.
+I instead chose a fixed-jaw parallel gripper, which pulls the lumber against a consistent datum. By positioning the nail gun ¾ inch from that datum, the tool could maintain the correct initial fastening location regardless of whether it was gripping a single, double, or triple stud, as well as stud assemblies with perpendicular backing.
+
+![NailPattern]()
 
 I increased the stroke to 4 inches, providing significantly more clearance for approaching lumber that had shifted or deviated from its expected geometry.
 
-[CAD comparison of centering and fixed-jaw gripper configurations]
+![CAD Of fixed-jaw gripper configurations](GripperHeroShot)
 
 ### Designing and Building the Prototype
 
@@ -65,11 +67,13 @@ I considered several manufacturing methods, including CNC machining, welding, an
 
 Instead, I designed a bolted aluminum plate assembly that minimized weight and allowed individual components to be easily modified or replaced. I fabricated the prototype by drilling, counterboring, and tapping the waterjet-cut plates myself.
 
-[Initial CAD model and physical prototype]
+![DrillPress](drill-press.webp)
 
 To reduce the reliance on friction, I incorporated M6 cone-point set screws into the gripping surfaces. These act as small spikes that embed into the lumber, helping resist sliding and rotation.
 
 I selected a pneumatic cylinder capable of producing approximately 1,200 N of force at 100 psi and increased the width of the gripping surfaces to improve resistance to rotational moments.
+
+![Spike](GripperSpike.webp)
 
 ### Experimental Validation
 
@@ -89,9 +93,7 @@ Through this process, I reduced the mass of the gripper by approximately 30%.
 
 I also revisited the design from a manufacturing perspective, reducing the number of required counterbores to simplify fabrication and reduce machining time.
 
-[Topology optimization results]
-
-[FEA results and optimized CAD model]
+![Topology optimization results](GripperPlates.webp)
 
 ## Final Integration
 
@@ -116,7 +118,7 @@ The resulting gripper provided a significantly more versatile and cost-effective
 - 4-inch stroke, nearly four times that of the original grippers.
 - Approximately 1,200 N of actuator force at 100 psi.
 - 30% mass reduction through structural optimization.
-- Designed to accommodate single, double, and triple studs.
+- Designed to accommodate single, double, and triple studs, as well as stud assemblies with perpendicular backing.
 - Integrated with an ABB industrial robot for automated lumber manipulation.
 
 The project gave me the opportunity to take a mechanical design from concept through prototyping, experimental validation, structural optimization, and robotic integration.
