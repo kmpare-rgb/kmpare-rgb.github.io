@@ -127,7 +127,7 @@ function Gallery({ slides, photo, clearSelection, report = false, label = 'Proje
         <span aria-live="polite" aria-atomic="true">{current.alt}</span>
         {count > 1 && <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>}
       </figcaption>
-      {!report && count > 1 && (
+      {count > 1 && (
         <div className={extra ? 'gallery-strip scrollable' : 'gallery-strip'} ref={strip}
           role="group" aria-label="Gallery thumbnails" onScroll={syncScrollBar}>
           {slides.map((slide, i) => (
@@ -140,7 +140,7 @@ function Gallery({ slides, photo, clearSelection, report = false, label = 'Proje
           ))}
         </div>
       )}
-      {!report && extra > 0 && (
+      {extra > 0 && (
         <input type="range" aria-label="Scroll thumbnails" className="gallery-scroll" ref={scrollBar}
           min={0} max={extra} defaultValue={0}
           style={{ '--handle': (700 / count) + '%' } as CSSProperties}

@@ -364,6 +364,11 @@ body:has(.story-viewer[open]) { overflow: hidden; }
   min-height: 46px;
 }
 .report-gallery .gallery-controls:not(:has(button)) { min-height: 0; }
+.report-gallery .gallery-strip { margin-top: 8px; }
+.report-gallery .gallery-strip:not(.scrollable) button {
+  flex-basis: 58px;
+  height: 48px;
+}
 .report-gallery .gallery-stage { align-items: start; }
 .report-gallery:not(:has(.gallery-controls button)) .gallery-stage { min-height: 0; }
 @media (max-width: 800px) {
