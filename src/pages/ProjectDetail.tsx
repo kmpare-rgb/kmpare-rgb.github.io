@@ -103,13 +103,13 @@ function ProjectOverview({ project, photo, clearSelection }: {
         <div className="gallery-stage">
           {current.video ? <LoopVideo key={current.src} clip={current} /> : photo(current, true)}
         </div>
-        <figcaption>
-          <span aria-live="polite" aria-atomic="true">{current.alt}</span>
-          {count > 1 && <div className="gallery-controls">
-            <button type="button" aria-label="Previous image or video" onClick={() => show(index - 1)}>←</button>
-            <span>{index + 1} / {count}</span>
-            <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>
-          </div>}
+        <figcaption className="gallery-controls">
+          {count > 1 && <button type="button" aria-label="Previous image or video" onClick={() => show(index - 1)}>←</button>}
+          <span aria-live="polite" aria-atomic="true">
+            {current.alt}
+            {count > 1 && <small>{index + 1} / {count}</small>}
+          </span>
+          {count > 1 && <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>}
         </figcaption>
         {count > 1 && (
           <div className="gallery-strip">
@@ -130,7 +130,6 @@ function ProjectOverview({ project, photo, clearSelection }: {
             <div key={label}><dt>{label}</dt><dd>{renderInline(text)}</dd></div>
           ))}
         </dl>
-        <ul aria-label="Tools and skills">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
       </div>
     </header>
   );
@@ -208,7 +207,6 @@ export function ProjectDetail({ project }: { project: Project }) {
   const report = (
     <>
       <nav className="story-nav" aria-label="On this page">
-        {!project.brief && <strong>Engineering report</strong>}
         {project.sections.map((s, i) => <a key={ids[i]} href={'#' + ids[i]}>{s.title}</a>)}
       </nav>
       {project.sections.map((section, i) => (
