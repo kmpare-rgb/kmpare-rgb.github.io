@@ -112,7 +112,7 @@ The content reader in [scripts/projects.mjs](scripts/projects.mjs) supports the 
 
 ## Other edits
 
-- Replace [the résumé PDF](public/resume.pdf) and [its first-page preview](public/resume-page-1.webp) together.
+- Replace [the resume PDF](public/resume.pdf) and [its first-page preview](public/resume-page-1.webp) together.
 - Edit the [profile](src/content/profile.ts), [education](src/content/education.ts), [experience](src/content/experience.ts) and [skills](src/content/skills.ts) separately.
 - The contact form is disabled. The direct email link works.
 
