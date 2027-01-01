@@ -114,7 +114,14 @@ The content reader in [scripts/projects.mjs](scripts/projects.mjs) supports the 
 
 - Replace [the resume PDF](public/resume.pdf) and [its first-page preview](public/resume-page-1.webp) together.
 - Edit the [profile](src/content/profile.ts), [education](src/content/education.ts), [experience](src/content/experience.ts) and [skills](src/content/skills.ts) separately.
-- The contact form is disabled. The direct email link works.
+## Contact form
+
+The website uses the email in [profile.ts](src/content/profile.ts). The resume PDF and preview have their own contact details.
+
+1. Confirm that the custom mailbox receives mail. Verify it as a Cloudflare Email Sending destination and onboard the sending domain. Keep the existing mailbox provider’s MX records.
+2. Create a Turnstile widget for kalenpare.com and www.kalenpare.com. From the worker directory, run `npx wrangler deploy` and `npx wrangler secret put TURNSTILE_SECRET`. The Worker accepts submissions only after the secret is set.
+3. Set the **public** widget key in `.env.production` as `VITE_TURNSTILE_SITE_KEY` and rebuild. Only the direct email link appears when the key is absent. Never put the secret in Vite or GitHub Pages.
+4. When updating the contact address, also update the fixed recipient in [contact.mjs](worker/contact.mjs) and redeploy the Worker.
 
 ## Local development
 

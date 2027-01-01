@@ -2,7 +2,7 @@ export const profile = {
   "name": "Kalen Pare",
   "discipline": "Mechatronics Engineering Student",
   "intro": "I’m a mechatronics engineering student at the University of Alberta with hands-on experience in robotic fabrication, mechanical design, and prototyping.",
-  "email": "kmpare@ualberta.ca",
+  "email": "contact@kalenpare.com",
   "phone": "+1 (780) 224 1501",
   "linkedin": "https://www.linkedin.com/in/kalenpare",
   "github": "",
