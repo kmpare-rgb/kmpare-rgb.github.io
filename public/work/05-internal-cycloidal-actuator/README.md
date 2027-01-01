@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Robotic actuation · Personal project
+category: Personal Project
 tools: SolidWorks, 3D printing, Raspberry Pi Pico, PID control
 ---
 

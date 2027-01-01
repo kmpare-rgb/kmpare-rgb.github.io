@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Electric motors · Personal project
+category: Personal Project
 tools: SolidWorks, 3D printing, Coil winding, Back-EMF testing
 ---
 

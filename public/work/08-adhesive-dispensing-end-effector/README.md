@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Robotic tooling · RoBIM Technologies
+category: RoBIM Technologies Inc.
 tools: ABB RobotStudio, RAPID, Pneumatics, 3D printing
 ---
 

@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Mobile robotics · University of Alberta
+category: University of Alberta
 tools: SolidWorks, Mechanism design, 3D printing
 ---
 

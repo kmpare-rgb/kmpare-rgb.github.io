@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Steering systems · UAlberta FSAE
+category: UAlberta FSAE
 tools: SolidWorks, Parametric CAD, Gear design
 ---
 

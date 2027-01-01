@@ -1,4 +1,4 @@
-import { createElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { projects, assetUrl, preview, previewQuery, projectUrl, type Asset, type Project, type ProjectMedia, type PhotoSize } from '../content';
 import { measuredWidth, Settings, SizeControls, sizeLine, sizeStyle } from '../components/PhotoSizing';
 
@@ -87,9 +87,34 @@ function ProjectOverview({ project, photo, clearSelection }: {
     .filter((item, i, all) => all.findIndex(a => a.src === item.src) === i);
   const current = slides[index];
   const count = slides.length;
+  const strip = useRef<HTMLDivElement>(null);
+  const scrollBar = useRef<HTMLInputElement>(null);
+  const extra = Math.max(0, count - 7);
+
+  function syncScrollBar() {
+    const row = strip.current;
+    if (!row || !scrollBar.current) return;
+    const distance = row.scrollWidth - row.clientWidth;
+    if (distance > 0) scrollBar.current.valueAsNumber = Math.round(extra * row.scrollLeft / distance);
+  }
+
+  function scrollToThumbnail(start: number) {
+    const row = strip.current;
+    if (row && extra) row.scrollLeft = (row.scrollWidth - row.clientWidth) * start / extra;
+  }
+
   function show(i: number) {
     clearSelection();
-    setIndex((i + count) % count);
+    const target = (i + count) % count;
+    setIndex(target);
+
+    // Keep the active thumbnail visible without scrolling the whole page.
+    const row = strip.current;
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const frame = row.getBoundingClientRect();
+    const thumb = row.children[target].getBoundingClientRect();
+    if (thumb.left < frame.left) row.scrollBy({ left: thumb.left - frame.left });
+    else if (thumb.right > frame.right) row.scrollBy({ left: thumb.right - frame.right });
   }
 
   return (
@@ -105,14 +130,12 @@ function ProjectOverview({ project, photo, clearSelection }: {
         </div>
         <figcaption className="gallery-controls">
           {count > 1 && <button type="button" aria-label="Previous image or video" onClick={() => show(index - 1)}>←</button>}
-          <span aria-live="polite" aria-atomic="true">
-            {current.alt}
-            {count > 1 && <small>{index + 1} / {count}</small>}
-          </span>
+          <span aria-live="polite" aria-atomic="true">{current.alt}</span>
           {count > 1 && <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>}
         </figcaption>
         {count > 1 && (
-          <div className="gallery-strip">
+          <div className={extra ? 'gallery-strip scrollable' : 'gallery-strip'} ref={strip}
+            role="group" aria-label="Gallery thumbnails" onScroll={syncScrollBar}>
             {slides.map((slide, i) => (
               <button type="button" key={slide.src} aria-label={'Show ' + slide.alt}
                 aria-pressed={i === index} onClick={() => show(i)}>
@@ -122,6 +145,12 @@ function ProjectOverview({ project, photo, clearSelection }: {
               </button>
             ))}
           </div>
+        )}
+        {extra > 0 && (
+          <input type="range" aria-label="Scroll thumbnails" className="gallery-scroll" ref={scrollBar}
+            min={0} max={extra} defaultValue={0}
+            style={{ '--handle': (700 / count) + '%' } as CSSProperties}
+            onChange={event => scrollToThumbnail(event.currentTarget.valueAsNumber)} />
         )}
       </figure>
       <div className="overview-details">
@@ -143,7 +172,9 @@ export function ProjectDetail({ project }: { project: Project }) {
     if (i === project.sections.length - 1) return 'results';
     return 'section-' + (i + 1);
   });
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const position = projects.indexOf(project);
+  const previous = projects[(position + projects.length - 1) % projects.length];
+  const next = projects[(position + 1) % projects.length];
   const viewer = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState<Asset>();
   const [selected, select] = useState<{ photo: ProjectMedia; group: ProjectMedia[]; button: HTMLButtonElement }>();
@@ -244,7 +275,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   return (
     <article className="container page-content story">
       <nav className="story-links" aria-label="Projects">
-        <a href={assetUrl('projects/') + previewQuery}>← All projects</a>
+        <a href={projectUrl(previous) + previewQuery} title={previous.title}>← Previous project</a>
         <a href={projectUrl(next) + previewQuery} title={next.title}>Next project →</a>
       </nav>
       {preview && <div className="preview-intro">

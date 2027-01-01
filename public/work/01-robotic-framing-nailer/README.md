@@ -150,7 +150,7 @@ One of the integration challenges was working within the limited number of indep
 
 ### Robot Programming & Workflow
 
-Using RoBIM's simulation software, I developed the functions required to align and fasten studs based on reference frames within the digital wall assembly. These functions are converted into ABB RAPID code for execution on the industrial robot.
+Using simulation software from RoBIM Technologies Inc., I developed the functions required to align and fasten studs based on reference frames within the digital wall assembly. These functions are converted into ABB RAPID code for execution on the industrial robot.
 
 The initial automated workflow utilizes three interchangeable end effectors:
 

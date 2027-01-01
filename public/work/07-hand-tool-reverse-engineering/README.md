@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Reverse engineering
+category: Personal Project
 tools: Fusion 360, Digital calipers, Surface modelling
 ---
 

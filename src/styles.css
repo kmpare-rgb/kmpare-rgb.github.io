@@ -66,10 +66,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.45;
-  text-transform: uppercase;
-  letter-spacing: .11em;
 }
 .story-category::before { content: ''; width: 24px; height: 2px; flex: none; background: #2386cc; }
 .story h1 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.04; margin: 12px 0 16px; text-wrap: balance; }
@@ -109,7 +107,6 @@
   min-height: 60px;
 }
 .gallery-controls > span { flex: 1; text-wrap: balance; }
-.gallery-controls small { display: block; font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 600; }
 .gallery-controls button {
   flex: none;
   border: 1px solid var(--border);
@@ -121,7 +118,51 @@
   border-radius: 50%;
 }
 .gallery-controls button:hover { background: #e9f5ff; border-color: #91bbe1; }
-.gallery-strip { display: flex; justify-content: center; gap: 8px; }
+.gallery-strip {
+  --thumb-gap: 8px;
+  display: flex;
+  justify-content: center;
+  gap: var(--thumb-gap);
+}
+.gallery-strip.scrollable {
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gallery-strip.scrollable button {
+  flex: 0 0 calc((100% - 6 * var(--thumb-gap)) / 7);
+  scroll-snap-align: start;
+  outline-offset: -4px;
+}
+.gallery-strip.scrollable::-webkit-scrollbar { display: none; }
+.gallery-scroll {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 2px 0 -6px;
+  appearance: none;
+  cursor: grab;
+  background: linear-gradient(#e2edf6, #e2edf6) center / 100% 5px no-repeat;
+  --bar: #75a9d0;
+}
+.gallery-scroll:hover, .gallery-scroll:focus-visible { --bar: var(--accent); }
+.gallery-scroll:active { cursor: grabbing; }
+.gallery-scroll::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--handle);
+  height: 6px;
+  background: var(--bar);
+  border-radius: 6px;
+}
+.gallery-scroll::-moz-range-thumb {
+  width: var(--handle);
+  height: 6px;
+  background: var(--bar);
+  border: 0;
+  border-radius: 6px;
+}
 .gallery-strip button {
   position: relative;
   flex: 0 1 68px;
@@ -232,8 +273,8 @@ body:has(.story-viewer[open]) { overflow: hidden; }
   .gallery { grid-column: auto; grid-row: auto; --frame: min(70vw, 380px); width: 100%; }
   .gallery-controls { gap: 8px; font-size: 12px; }
   .gallery-strip button { padding: 1px; aspect-ratio: auto; height: clamp(37px, 10vw, 65px); }
-  .story-category { font-size: 11px; }
-  .gallery-strip { gap: 4px; }
+  .story-category { font-size: 14px; }
+  .gallery-strip { --thumb-gap: 4px; }
   .gallery-controls button { width: 34px; height: 34px; }
   .overview-details dl > div { font-size: 15px; }
   .project-notes summary { padding-inline: 20px; }

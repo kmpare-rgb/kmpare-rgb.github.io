@@ -1,6 +1,6 @@
 ---
 layout: brief
-category: Robotic machining · RoBIM Technologies
+category: RoBIM Technologies Inc.
 tools: ABB robotics, CNC milling, Tool calibration
 ---
 

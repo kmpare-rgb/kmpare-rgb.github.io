@@ -1,5 +1,5 @@
 ---
-category: Pneumatic gripping · RoBIM Technologies
+category: RoBIM Technologies Inc.
 tools: DFMA, FEA, Waterjet cutting, Machining
 ---
 
@@ -25,7 +25,7 @@ I designed and built one gripper to handle single, double and triple studs.
 
 ## The Task
 
-As part of a larger project to automate the framing of prefabricated wall panels at RoBIM Technologies, I was tasked with developing a robotic gripper capable of picking, placing, and accurately aligning dimensional lumber for fastening.
+As part of a larger project to automate the framing of prefabricated wall panels at RoBIM Technologies Inc., I was tasked with developing a robotic gripper capable of picking, placing, and accurately aligning dimensional lumber for fastening.
 
 The existing design relied on two commercial pneumatic grippers and was limited to handling single studs. My goal was to develop a more versatile, lightweight, and cost-effective alternative capable of handling single, double, and triple studs while accommodating the natural imperfections of lumber.
 
@@ -103,7 +103,7 @@ For previous end effectors, we had determined the tool center point (TCP) direct
 
 I calibrated the TCP directly on the physical tool to account for discrepancies between the CAD model and the assembled end effector.
 
-I then learned to use RoBIM's simulation software and reference frame system to develop the functions required to pick and place studs on the framing jig. These functions were converted into ABB RAPID code for execution on the industrial robot.
+I then learned to use the simulation software and reference frame system at RoBIM Technologies Inc. to develop the functions required to pick and place studs on the framing jig. These functions were converted into ABB RAPID code for execution on the industrial robot.
 
 [Video of robotic lumber pick-and-place]
 

@@ -58,7 +58,7 @@ export const profile = {
   ],
   "aboutParagraphs": [
     "I’m studying Mechatronics Engineering (Co-op) at the University of Alberta. My work spans robotic end-of-arm tooling, custom actuators, and mechanical design.",
-    "At RoBIM Technologies, I’ve worked on robotic fabrication, mechatronic systems, and production operations. My projects combine CAD, prototyping, fabrication, and testing.",
+    "At RoBIM Technologies Inc., I’ve worked on robotic fabrication, mechatronic systems, and production operations. My projects combine CAD, prototyping, fabrication, and testing.",
     "Outside of engineering, I love to get outdoors and stay active. Whether it’s hiking, surfing, golfing, snowboarding, or hitting the gym, I love to move. I love travelling to new places with friends and family, enjoying new food, and trying out local coffee shops for my staple cappuccino and pain au chocolat.",
     "For my career aspirations, I love the idea of working for companies that are the best in the world at what they do. I love collaborative engineering, where everybody is constantly learning from each other and passionate about their projects. I love the fast-paced world of a startup, but I’m also looking to experience how the biggest and best get it done!",
     "If you want to work on something together or feel an opportunity might be right for me, please don’t hesitate to reach out!"
