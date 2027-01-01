@@ -75,6 +75,67 @@ function LoopVideo({ clip }: { clip: Asset }) {
   );
 }
 
+function ProjectOverview({ project, photo, clearSelection }: {
+  project: Project;
+  photo: (image: ProjectMedia, cover: boolean) => ReactNode;
+  clearSelection: () => void;
+}) {
+  const { highlights, hero, sections, brief } = project;
+  const [index, setIndex] = useState(0);
+  const extras = brief ? sections.flatMap(s => s.rows.flatMap(row => row.media)) : [];
+  const slides = [...highlights.media, hero, ...extras]
+    .filter((item, i, all) => all.findIndex(a => a.src === item.src) === i);
+  const current = slides[index];
+  const count = slides.length;
+  function show(i: number) {
+    clearSelection();
+    setIndex((i + count) % count);
+  }
+
+  return (
+    <header className="overview">
+      <div className="overview-title">
+        <p className="story-category">{project.category}</p>
+        <h1>{project.title}</h1>
+        <p className="story-intro">{highlights.intro || project.summary}</p>
+      </div>
+      <figure className="gallery" aria-label="Project gallery">
+        <div className="gallery-stage">
+          {current.video ? <LoopVideo key={current.src} clip={current} /> : photo(current, true)}
+        </div>
+        <figcaption>
+          <span aria-live="polite" aria-atomic="true">{current.alt}</span>
+          {count > 1 && <div className="gallery-controls">
+            <button type="button" aria-label="Previous image or video" onClick={() => show(index - 1)}>←</button>
+            <span>{index + 1} / {count}</span>
+            <button type="button" aria-label="Next image or video" onClick={() => show(index + 1)}>→</button>
+          </div>}
+        </figcaption>
+        {count > 1 && (
+          <div className="gallery-strip">
+            {slides.map((slide, i) => (
+              <button type="button" key={slide.src} aria-label={'Show ' + slide.alt}
+                aria-pressed={i === index} onClick={() => show(i)}>
+                {(!slide.video || slide.poster) &&
+                  <img alt="" src={assetUrl(slide.poster || slide.small || slide.src)} decoding="async" />}
+                {slide.video && <span aria-hidden="true">▶</span>}
+              </button>
+            ))}
+          </div>
+        )}
+      </figure>
+      <div className="overview-details">
+        <dl>
+          {highlights.items.map(({ label, text }) => (
+            <div key={label}><dt>{label}</dt><dd>{renderInline(text)}</dd></div>
+          ))}
+        </dl>
+        <ul aria-label="Tools and skills">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+      </div>
+    </header>
+  );
+}
+
 export function ProjectDetail({ project }: { project: Project }) {
   // Keep existing links to the task, start of the process and final results.
   const ids = project.sections.map((_, i) => {
@@ -130,23 +191,24 @@ export function ProjectDetail({ project }: { project: Project }) {
     );
   }
 
-  return (
-    <article className="container page-content story">
-      <a className="story-back" href={assetUrl('projects/') + previewQuery}>← All projects</a>
-      {preview && <div className="preview-intro">
-        <strong>Photo preview</strong> Select a photo to resize it. A fixed height crops the frame.
-        <a href={projectUrl(project)}>Exit preview</a>
-      </div>}
-      <header className="story-header">
-        <div>
-          <p className="story-category">{project.category}</p>
-          <h1>{project.title}</h1>
-          <p className="story-intro">{project.summary}</p>
-          <div className="tags">{project.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
-        </div>
-        {photo(project.hero, true)}
-      </header>
+  const notes = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    function followLink() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && notes.current?.contains(target)) {
+        notes.current.open = true;
+        target.scrollIntoView();
+      }
+    }
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, []);
+
+  const report = (
+    <>
       <nav className="story-nav" aria-label="On this page">
+        {!project.brief && <strong>Engineering report</strong>}
         {project.sections.map((s, i) => <a key={ids[i]} href={'#' + ids[i]}>{s.title}</a>)}
       </nav>
       {project.sections.map((section, i) => (
@@ -178,6 +240,26 @@ export function ProjectDetail({ project }: { project: Project }) {
           })}
         </section>
       ))}
+    </>
+  );
+
+  return (
+    <article className="container page-content story">
+      <nav className="story-links" aria-label="Projects">
+        <a href={assetUrl('projects/') + previewQuery}>← All projects</a>
+        <a href={projectUrl(next) + previewQuery} title={next.title}>Next project →</a>
+      </nav>
+      {preview && <div className="preview-intro">
+        <strong>Photo preview</strong> Select a photo to resize it. A fixed height crops the frame.
+        <a href={projectUrl(project)}>Exit preview</a>
+      </div>}
+      <ProjectOverview project={project} photo={photo} clearSelection={() => select(undefined)} />
+      {project.sections.length > 0 && (project.brief ? (
+        <details ref={notes} className="project-notes" open={preview || undefined}>
+          <summary>Design notes</summary>
+          {report}
+        </details>
+      ) : report)}
       {selected && current && (
         <aside className="photo-editor" aria-label="Photo size">
           <div className="preview-actions">
@@ -198,10 +280,10 @@ export function ProjectDetail({ project }: { project: Project }) {
         <button aria-label="Close image" type="button">×</button>
         {zoom && <img src={assetUrl(zoom.src)} alt={zoom.alt} />}
       </dialog>
-      <a className="story-next" href={projectUrl(next) + previewQuery}>
+      {!project.brief && <a className="story-next" href={projectUrl(next) + previewQuery}>
         <span>Next project</span>
         <strong>{next.title} <span aria-hidden="true">↗</span></strong>
-      </a>
+      </a>}
     </article>
   );
 }

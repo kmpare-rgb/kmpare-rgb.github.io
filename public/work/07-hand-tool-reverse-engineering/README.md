@@ -1,4 +1,5 @@
 ---
+layout: brief
 category: Reverse engineering
 tools: Fusion 360, Digital calipers, Surface modelling
 ---
@@ -8,6 +9,18 @@ tools: Fusion 360, Digital calipers, Surface modelling
 I used flatbed scans, photographs and caliper measurements to build a CAD model for robot simulation and tooling design.
 
 ![Reconstructed cordless Makita tool with the nozzle and battery fitted](tool.webp)
+
+## Highlights
+
+I rebuilt a cordless blower in Fusion 360 for robot simulation and end-effector design.
+
+- **Profiles** I traced flatbed scans and reference photos to capture the tool’s outline.
+- **Grip geometry** I modelled the curved handle and checked key dimensions with digital calipers.
+- **Assembly** I modelled the housing, battery and nozzle as separate parts.
+
+![Assembled blower with its battery and nozzle](tool.webp)
+![Profile curves and the reconstructed grip](handle.webp)
+![Housing, battery, nozzle and fittings](components.webp)
 
 ## The task
 

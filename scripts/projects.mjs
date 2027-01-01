@@ -54,6 +54,9 @@ function readProject(folder) {
   const title = lines[first].slice(2);
   let summary = '', hero, section, row;
   const sections = [];
+  const brief = field('layout') === 'brief';
+  const highlights = { intro: '', items: [], media: [] };
+  let inHighlights = false;
 
   function media(line) {
     const match = line.match(/^(!?)\[(.+?)\]\((.+?)\)$/);
@@ -82,12 +85,25 @@ function readProject(folder) {
     const line = lines[i];
     if (!line) continue;
     if (line.startsWith('## ')) {
+      inHighlights = line === '## Highlights';
+      if (inHighlights) continue;
       section = { title: line.slice(3), rows: [] };
       sections.push(section);
       row = undefined;
       continue;
     }
     const asset = media(line);
+    if (inHighlights) {
+      if (asset) highlights.media.push(asset);
+      else if (line.startsWith('- ')) {
+        const item = line.match(/^- \*\*(.+?)\*\*\s+(.+)$/);
+        if (!item) fail('Use - **Label** Short description under ## Highlights.');
+        highlights.items.push({ label: item[1], text: item[2] });
+      } else highlights.intro = (highlights.intro + ' ' + line).trim();
+      continue;
+    }
+    // Standalone editorial prompts stay in the Markdown, never in the published report.
+    if (/^(?:- )?\[[^\]]+\]$/.test(line)) continue;
     if (!section) {
       if (!asset) summary = (summary + ' ' + line).trim();
       else if (!hero && !asset.video) hero = asset;
@@ -111,8 +127,12 @@ function readProject(folder) {
       } else row.copy.push(line);
     }
   }
-  if (!title || !summary || !hero || !category || sections.length < 3 ||
-      sections.some(s => !s.rows.length))
-    fail('Provide a title, summary, cover image, category and at least three populated ## sections.');
-  return { slug, title, summary, category, tools, hero, cardPosition, folder, sizes, sections };
+  if (!title || !summary || !hero || !category)
+    fail('Provide a title, summary, cover image and category.');
+  if (brief && !highlights.items.length) fail('Add highlights for a brief project.');
+  for (const s of sections) s.rows = s.rows.filter(row => row.media.length || row.copy.length);
+  const populated = sections.filter(s => s.rows.length);
+  if (!brief && populated.length < 3) fail('Provide at least three populated ## report sections.');
+  return { slug, title, summary, category, tools, hero, cardPosition, folder, sizes,
+    brief, highlights, sections: populated };
 }

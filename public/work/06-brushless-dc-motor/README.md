@@ -1,4 +1,5 @@
 ---
+layout: brief
 category: Electric motors · Personal project
 tools: SolidWorks, 3D printing, Coil winding, Back-EMF testing
 ---
@@ -8,6 +9,18 @@ tools: SolidWorks, 3D printing, Coil winding, Back-EMF testing
 I hand-wound a 36-slot motor and used a drill and a phone to estimate its speed constant at 443.4 RPM/V.
 
 ![Assembled motor prototype with the coils visible through the rotor](motor.webp)
+
+## Highlights
+
+I designed and hand-wound a brushless motor for a robotic actuator, then used a drill to test it as a generator.
+
+- **36 slots, 40 poles** I printed the rotor and housing in PLA Pro around a laminated stator.
+- **Wye winding** Six parallel strands of 26 AWG wire made each coil flexible enough to wind by hand.
+- **443.4 RPM/V** I estimated the speed constant from shaft speed and the voltage between phases.
+
+![Hand-wound motor with the printed rotor fitted](motor.webp)
+![Stator windings before assembly](stator.webp)
+![Permanent magnets inside the rotor](magnets.webp)
 
 ## The task
 

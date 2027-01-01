@@ -1,4 +1,5 @@
 ---
+layout: brief
 category: Robotic tooling · RoBIM Technologies
 tools: ABB RobotStudio, RAPID, Pneumatics, 3D printing
 ---
@@ -8,6 +9,19 @@ tools: ABB RobotStudio, RAPID, Pneumatics, 3D printing
 I adapted an electric caulking gun for an ABB robot and cut adhesive application time by 54.5% in a wall fabrication pilot.
 
 ![CAD assembly of the caulking gun, pneumatic trigger and robot mount](assembly.webp)
+
+## Highlights
+
+I adapted an electric caulking gun for an ABB robot to apply adhesive to wall panels.
+
+- **54.5% less time** Measured against a professional framer applying the same bead in a production pilot.
+- **Trigger control** A pneumatic cylinder pulls the trigger. A limit switch signals when the tube is empty.
+- **Bead quality** I tuned robot speed, dispensing rate and nozzle height to keep the bead consistent.
+
+![Robot applying adhesive along a framing member](application.webp)
+![Caulking gun with a pneumatic trigger and quick-change mount](assembly.webp)
+![Trial beads at different dispensing settings](trial.webp)
+![Adhesive on the completed panel](bead.webp)
 
 ## The task
 

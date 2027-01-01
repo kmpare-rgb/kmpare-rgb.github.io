@@ -10,6 +10,19 @@ I designed and built a 1,200 N pneumatic gripper with a 4-inch stroke for handli
 ![A machined gripper component showing the drilled hole pattern](jaw.webp)
 
 
+## Highlights
+
+I designed and built one gripper to handle single, double and triple studs.
+
+- **86% lower cost** Replacing two commercial grippers cut hardware costs from about $5,000 to $700 CAD.
+- **4 in stroke** The jaws travel nearly four times as far. The actuator delivers about 1,200 N at 100 psi.
+- **30% less mass** I removed material from the prototype using topology optimization and FEA.
+
+![Assembled fixed-jaw pneumatic gripper](../01-robotic-framing-nailer/GripperV2.webp)
+![Original assembly with two commercial grippers](../01-robotic-framing-nailer/OriginalGripper.webp)
+![Waterjet-cut plates for the prototype](../01-robotic-framing-nailer/GripperPlates.webp)
+![Machining a gripper plate on the drill press](drill-press.webp)
+
 ## The Task
 
 As part of a larger project to automate the framing of prefabricated wall panels at RoBIM Technologies, I was tasked with developing a robotic gripper capable of picking, placing, and accurately aligning dimensional lumber for fastening.

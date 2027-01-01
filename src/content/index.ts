@@ -29,6 +29,12 @@ export type Project = {
   sizes: Record<string, PhotoSize>;
   folder: string;
   cardPosition: [number, number];
+  brief: boolean;
+  highlights: {
+    intro: string;
+    items: { label: string; text: string }[];
+    media: ProjectMedia[];
+  };
   sections: { title: string; rows: StoryRow[] }[];
 };
 

@@ -10,6 +10,20 @@ Designed a robotic end effector that grips, aligns, and nails lumber to automate
 
 ![The framing tool on the wrist of the ABB robot](NailgunHero.webp)
 
+## Highlights
+
+I built a robot-mounted tool to bring warped studs and plates flush and hold the joint while driving nails.
+
+- **Lumber variation** The jaws open 4 inches to accommodate bowed or twisted studs.
+- **Joint alignment** A cylinder presses the plate down while play in the table lets the two faces meet.
+- **Robot trials** The prototype aligned and fastened joints, but nail depth still varied.
+
+![Framing tool mounted on the ABB robot](NailgunHero.webp)
+![Nailer, gripper and flushing modules](labeledmodules.webp)
+![Two versions of the nail gun carriage](Nailgunmodule.webp)
+![The finished pneumatic gripper](GripperV2.webp)
+[Robotic framing trial](../FramingVid.mp4)
+
 ## The Task
 
 With recurring customer POs for manually built partition walls, the goal of this project was to design a tool that would allow a single industrial robot to automate the framing portion of our wall panel production.

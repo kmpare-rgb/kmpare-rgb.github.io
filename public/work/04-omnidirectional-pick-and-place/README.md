@@ -1,4 +1,5 @@
 ---
+layout: brief
 category: Mobile robotics · University of Alberta
 tools: SolidWorks, Mechanism design, 3D printing
 ---
@@ -8,6 +9,19 @@ tools: SolidWorks, Mechanism design, 3D printing
 I led mechanical design on a five-person team. Our robot used a guided scoop to collect and unload objects. We placed first out of 20 teams.
 
 ![Assembled four-wheel robot with its red scoop lowered](robot.webp)
+
+## Highlights
+
+I led mechanical design for a five-person team building a warehouse robot that could collect both balls and blocks.
+
+- **1st of 20 teams** Our robot also won the innovation award. It collected all but one object autonomously.
+- **One drive** A lead screw lifts the scoop. The guide rails tip it forward to unload.
+- **15.28 mm travel** Four-link suspension modules let us adjust each wheel independently.
+
+![Warehouse robot with the scoop lowered](robot.webp)
+![Guide rails tip the scoop at the top of its travel](scoop.webp)
+![Four-link suspension with an adjustable coilover](suspension.webp)
+![Our five-person team after the competition](team.webp)
 
 ## The task
 

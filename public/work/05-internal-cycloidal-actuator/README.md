@@ -1,4 +1,5 @@
 ---
+layout: brief
 category: Robotic actuation · Personal project
 tools: SolidWorks, 3D printing, Raspberry Pi Pico, PID control
 ---
@@ -8,6 +9,17 @@ tools: SolidWorks, 3D printing, Raspberry Pi Pico, PID control
 I packaged a 15:1 cycloidal gearbox inside a custom brushless motor, keeping the assembly to 55 mm in length.
 
 ![CAD model of the assembled low-profile actuator](actuator.webp)
+
+## Highlights
+
+I fit the gearbox inside a brushless motor to shorten a robotic joint.
+
+- **15:1 reduction** Two cycloidal discs run 180° out of phase to balance the rotating mass.
+- **M6 dowels** Steel pins replace the outer ring of bearings to save radial space.
+- **55 mm long** Stock pins kept the assembly above my 50 mm target. I’d test shorter pins next.
+
+![Cross-section showing the gearbox inside the stator](section.webp)
+![Exploded view of the motor and gearbox](exploded.webp)
 
 ## The task
 

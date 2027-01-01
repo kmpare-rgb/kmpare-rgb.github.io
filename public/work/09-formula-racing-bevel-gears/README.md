@@ -1,4 +1,5 @@
 ---
+layout: brief
 category: Steering systems · UAlberta FSAE
 tools: SolidWorks, Parametric CAD, Gear design
 ---
@@ -8,6 +9,14 @@ tools: SolidWorks, Parametric CAD, Gear design
 I redesigned a Formula SAE steering gearbox for a 1:1 ratio while keeping the original housing and 45° shaft layout.
 
 ![Steering gearbox with the bevel gears and intersecting shafts exposed](gearbox.webp)
+
+## Highlights
+
+I redesigned a Formula SAE steering gearbox to give equal input and output rotation inside the existing housing.
+
+- **1:1 ratio** Matching 20-tooth gears replace the original 16- and 24-tooth pair.
+- **45° shaft angle** Each gear has a 22.5° pitch cone so both shafts stay in place.
+- **Fit check** I verified rotation and clearance in SolidWorks before sending the models for CNC machining.
 
 ## The task
 

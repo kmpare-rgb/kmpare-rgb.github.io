@@ -9,7 +9,38 @@
 3. Move an image or clip by cutting its entire line and pasting it after the paragraph it illustrates. Give each item its own line. Add a blank line between paragraphs.
 4. Commit the change. Updates to main build and publish automatically via GitHub Pages.
 
-The first image appears beside the title and on the project card. The short paragraph above it supplies the summary for both. Keep the three headings that start with `##`. Use `###` for a subsection, `####` for each smaller heading within it and `- ` for bullets. Return to `###` to start the next subsection. Within project paragraphs, list items and subsection headings, use `*italics*`, `**bold**`, `***bold italics***`, `` `inline code` `` or `[link text](URL)`. Link to another portfolio project with `/projects/its-slug/`. Replace bracketed writing prompts with your own words. They appear on the live site until you replace them.
+The first image sets the cover on Home and Projects. The short paragraph above it supplies the card summary and the default introduction on the project page.
+
+### Short projects and reports
+
+For a quick project page, add `layout: brief` inside the header. After the cover, add `## Highlights` and a few bullets. You can stop there. For example:
+
+```md
+---
+layout: brief
+category: Personal project
+tools: SolidWorks, 3D printing
+---
+
+# Internal cycloidal actuator
+
+I fit the gearbox inside a brushless motor to shorten a robotic joint.
+
+![Assembled actuator](actuator.webp)
+
+## Highlights
+
+- **15:1 reduction** Two discs run 180° out of phase to balance the rotating mass.
+- **55 mm long** Stock pins kept the assembly above my 50 mm target.
+
+![Gearbox inside the stator](section.webp)
+```
+
+An optional sentence above the bullets replaces the introduction on the detail page only. Images and clips under Highlights appear first in the gallery in the order you list them. Put your best view first. The gallery also includes the cover, plus all media from the notes on brief projects. Each file appears once in the gallery.
+
+Any extra `##` sections on a brief project open under **Design notes**. For a full report like the framing nailer, omit `layout: brief` and include at least three populated `##` sections after the highlights. The report stays open below the overview.
+
+Use `###` for a subsection, `####` for a smaller heading and `- ` for bullets. In the report use `*italics*`, `**bold**`, `***bold italics***`, inline code or `[link text](URL)`. Link to another project with `/projects/its-slug/`. Standalone prompts like `[Add test results]` stay in the Markdown until you replace them. The site hides these prompts and any empty headings.
 
 ### Example
 
@@ -67,7 +98,7 @@ One photo sits beside its text on desktop. For two photos, the space between the
 ![Capability testing](assumptiontest.webp)
 ```
 
-The text inside image and video links describes the media for accessibility. It never appears as a caption.
+The text inside image and video links describes the media for accessibility. It also supplies the caption in the overview gallery.
 
 Use WebP, JPG, PNG, AVIF or GIF for pictures. An optional smaller copy named `fixture-small.webp` loads inline while the original opens on click. Use an H.264 MP4 or WebM for video. Add a still named `pickup-poster.webp` beside `pickup.mp4` to give the clip a preview. Clips loop muted while visible, with playback controls. Visitors who prefer reduced motion can start them manually. The first two projects share [one video](public/work/framing-test.mp4) using `../framing-test.mp4`.
 
