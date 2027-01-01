@@ -75,9 +75,14 @@ function LoopVideo({ clip }: { clip: Asset }) {
   );
 }
 
-const ids = ['task', 'process', 'results'];
-
 export function ProjectDetail({ project }: { project: Project }) {
+  // Keep existing links to the task, start of the process and final results.
+  const ids = project.sections.map((_, i) => {
+    if (i === 0) return 'task';
+    if (i === 1) return 'process';
+    if (i === project.sections.length - 1) return 'results';
+    return 'section-' + (i + 1);
+  });
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const viewer = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState<Asset>();

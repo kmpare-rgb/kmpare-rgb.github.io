@@ -111,8 +111,8 @@ function readProject(folder) {
       } else row.copy.push(line);
     }
   }
-  if (!title || !summary || !hero || !category || sections.length !== 3 ||
+  if (!title || !summary || !hero || !category || sections.length < 3 ||
       sections.some(s => !s.rows.length))
-    fail('Provide a title, summary, cover image, category and three populated ## sections.');
+    fail('Provide a title, summary, cover image, category and at least three populated ## sections.');
   return { slug, title, summary, category, tools, hero, cardPosition, folder, sizes, sections };
 }
