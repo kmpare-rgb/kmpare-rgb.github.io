@@ -93,7 +93,9 @@ Through this process, I reduced the mass of the gripper by approximately 30%.
 
 I also revisited the design from a manufacturing perspective, reducing the number of required counterbores to simplify fabrication and reduce machining time.
 
-![Topology optimization results](GripperPlates.webp)
+![topology result](Topology.webp)
+
+![Plates Layed out](GripperPlates.webp)
 
 ## Final Integration
 
@@ -105,8 +107,11 @@ For previous end effectors, we had determined the tool center point (TCP) direct
 
 I calibrated the TCP directly on the physical tool to account for discrepancies between the CAD model and the assembled end effector.
 
+![TCP Calibration](Calibration.webp)
+
 I then learned to use the simulation software and reference frame system at RoBIM Technologies Inc. to develop the functions required to pick and place studs on the framing jig. These functions were converted into ABB RAPID code for execution on the industrial robot.
 
+![simulator screenshot](Simulator.webp)
 ![Video of robotic lumber pick-and-place](PickandPlace.mp4)
 
 ### The Result
