@@ -8,12 +8,11 @@ export const profile = {
   "github": "",
   "resume": "resume.pdf",
   "heroPhoto": {
-    "src": "images/profile/personal-4.webp",
-    "small": "images/profile/personal-4-small.webp",
-    "alt": "Kalen exploring a city",
-    "caption": "Kalen exploring a city",
-    "width": 3024,
-    "height": 4032
+    "src": "images/profile/kalen-pare-headshot.webp",
+    "alt": "Kalen Pare in a charcoal suit and black tie",
+    "caption": "Kalen Pare",
+    "width": 1254,
+    "height": 1254
   },
   "photos": [
     {
