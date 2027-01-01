@@ -53,7 +53,7 @@ The original design used a self-centering gripper with a nail gun positioned alo
 
 I instead chose a fixed-jaw parallel gripper, which pulls the lumber against a consistent datum. By positioning the nail gun ¾ inch from that datum, the tool could maintain the correct initial fastening location regardless of whether it was gripping a single, double, or triple stud, as well as stud assemblies with perpendicular backing.
 
-![NailPattern]()
+![NailPattern](NailPattern.webp)
 
 I increased the stroke to 4 inches, providing significantly more clearance for approaching lumber that had shifted or deviated from its expected geometry.
 
@@ -83,7 +83,7 @@ I conducted a series of physical experiments to evaluate the loads and moments t
 
 The initial results supported the feasibility of replacing the original dual-gripper configuration with a single custom-designed gripper.
 
-[Images or video of off-center load testing]
+![Images or video of off-center load testing](FailMoment.webp)
 
 ### Structural Optimization
 
@@ -107,7 +107,7 @@ I calibrated the TCP directly on the physical tool to account for discrepancies 
 
 I then learned to use the simulation software and reference frame system at RoBIM Technologies Inc. to develop the functions required to pick and place studs on the framing jig. These functions were converted into ABB RAPID code for execution on the industrial robot.
 
-[Video of robotic lumber pick-and-place]
+![Video of robotic lumber pick-and-place](PickandPlace.mp4)
 
 ### The Result
 
