@@ -3,7 +3,7 @@ category: RoBIM Technologies Inc.
 tools: DFMA, FEA, Waterjet cutting, Machining
 ---
 
-# Fixed-jaw pneumatic parallel gripper
+# Fixed-Jaw Pneumatic Parallel Gripper
 
 I designed and built a 1,200 N pneumatic gripper with a 4-inch stroke for handling timber framing components.
 
