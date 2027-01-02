@@ -97,7 +97,7 @@ Use WebP, JPG, PNG, AVIF or GIF for pictures. An optional smaller copy named `fi
 
 ## Order and new projects
 
-The numeric folder prefix sets the order on Home, Projects and the next-project links. Home always shows the first five. Change only the prefix to reorder without changing a project's URL. To add a project, copy one folder, give it a unique name such as `10-linear-stage`, and update its README and media. The resulting URL ends in `/projects/linear-stage/`.
+The numeric folder prefix sets the order on Home, Projects and the next-project links. Home always shows the first six. Change only the prefix to reorder without changing a project's URL. To add a project, copy one folder, give it a unique name such as `10-linear-stage`, and update its README and media. The resulting URL ends in `/projects/linear-stage/`.
 
 The content reader in [scripts/projects.mjs](scripts/projects.mjs) supports the Markdown patterns above. The build checks for missing files, missing sections and duplicate URL slugs.
 
