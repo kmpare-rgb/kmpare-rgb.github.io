@@ -151,10 +151,7 @@ function Gallery({ slides, photo, clearSelection, report = false, label = 'Proje
 }
 
 function ProjectOverview({ project, photo, clearSelection }: Pick<GalleryProps, 'photo' | 'clearSelection'> & { project: Project }) {
-  const { highlights, hero, sections, brief } = project;
-  const extras = brief ? sections.flatMap(s => s.rows.flatMap(row => row.media)) : [];
-  const slides = [...highlights.media, hero, ...extras]
-    .filter((item, i, all) => all.findIndex(a => a.src === item.src) === i);
+  const { highlights } = project;
   return (
     <header className="overview">
       <div className="overview-title">
@@ -162,7 +159,7 @@ function ProjectOverview({ project, photo, clearSelection }: Pick<GalleryProps, 
         <h1>{project.title}</h1>
         <p className="story-intro">{highlights.intro || project.summary}</p>
       </div>
-      <Gallery slides={slides} photo={photo} clearSelection={clearSelection} />
+      <Gallery slides={highlights.media} photo={photo} clearSelection={clearSelection} />
       <div className="overview-details">
         <dl>
           {highlights.items.map(({ label, text }) => (
@@ -231,21 +228,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     );
   }
 
-  const notes = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    function followLink() {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target && notes.current?.contains(target)) {
-        notes.current.open = true;
-        target.scrollIntoView();
-      }
-    }
-    followLink();
-    window.addEventListener('hashchange', followLink);
-    return () => window.removeEventListener('hashchange', followLink);
-  }, []);
-
-  const report = (
+  const report = !project.brief && (
     <>
       <nav className="story-nav" aria-label="On this page">
         {project.sections.map((s, i) => <a key={ids[i]} href={'#' + ids[i]}>{s.title}</a>)}
@@ -253,13 +236,11 @@ export function ProjectDetail({ project }: { project: Project }) {
       {project.sections.map((section, i) => (
         <section className="story-section" key={ids[i]} id={ids[i]}>
           <h2>{section.title}</h2>
-          {section.rows.map(({ heading, headingLevel, copy, media, stack }, j) => {
+          {section.rows.map(({ heading, headingLevel, copy, media }, j) => {
             const Heading = headingLevel === 4 ? 'h4' : 'h3';
-            const gallery = !project.brief && media.length > 0 && !media[0].video;
-            const stacked = stack && media.every(asset => !asset.video);
-            const split = copy.length > 0 && (stacked || (media.length === 1 && !media[0].video));
+            const gallery = media.length > 0 && !media[0].video;
             return (
-              <div className={gallery ? 'story-row with-gallery' : split ? 'story-row paired' : 'story-row'} key={j}>
+              <div className={gallery ? 'story-row with-gallery' : 'story-row'} key={j}>
                 {gallery && (
                   <Gallery report slides={media} label={heading || section.title}
                     photo={photo} clearSelection={() => select(undefined)} />
@@ -273,7 +254,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   </div>
                 )}
                 {!gallery && media.length > 0 && (
-                  <div className={stacked ? 'story-media stacked' : 'story-media'}>
+                  <div className="story-media">
                     {media.map(asset => asset.video
                       ? <LoopVideo key={asset.src} clip={asset} />
                       : photo(asset, false, media))}
@@ -298,12 +279,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <a href={projectUrl(project)}>Exit preview</a>
       </div>}
       <ProjectOverview project={project} photo={photo} clearSelection={() => select(undefined)} />
-      {project.sections.length > 0 && (project.brief ? (
-        <details ref={notes} className="project-notes" open={preview || undefined}>
-          <summary>Design notes</summary>
-          {report}
-        </details>
-      ) : report)}
+      {report}
       {selected && current && (
         <aside className="photo-editor" aria-label="Photo size">
           <div className="preview-actions">

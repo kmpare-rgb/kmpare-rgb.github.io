@@ -16,7 +16,6 @@ export type StoryRow = {
   headingLevel: 3 | 4;
   copy: (string | string[])[];
   media: ProjectMedia[];
-  stack?: boolean;
 };
 
 export type Project = {

@@ -54,6 +54,7 @@ function readProject(folder) {
   const title = lines[first].slice(2);
   let summary = '', hero, section, row;
   const sections = [];
+  const noteMedia = [];
   const brief = field('layout') === 'brief';
   const highlights = { intro: '', items: [], media: [] };
   let inHighlights = false;
@@ -108,6 +109,9 @@ function readProject(folder) {
       if (!asset) summary = (summary + ' ' + line).trim();
       else if (!hero && !asset.video) hero = asset;
       else fail('Place one cover image before the first ## heading.');
+    } else if (brief) {
+      // Keep gallery assets from saved notes without shipping their text.
+      if (asset) noteMedia.push(asset);
     } else if (line.startsWith('#### ')) {
       startRow(line.slice(5).trim(), 4);
     } else if (line.startsWith('### ')) {
@@ -115,13 +119,12 @@ function readProject(folder) {
     } else if (asset) {
       // In reports, collect a subsection's photos even when paragraphs separate
       // them. A video stays in the reading order and starts a fresh block.
-      if (!row || (!brief && asset.video && (row.copy.length || row.media.length))) startRow();
-      if (brief && row.media.length && !lines[i - 1]) row.stack = true;
+      if (!row || (asset.video && (row.copy.length || row.media.length))) startRow();
       row.media.push(asset);
-      if (!brief && asset.video) row = undefined;
+      if (asset.video) row = undefined;
     } else {
       if (line.startsWith('![')) fail('Check image syntax on ' + line);
-      if (!row || (brief && row.media.length)) startRow();
+      if (!row) startRow();
       if (line.startsWith('- ')) {
         const last = row.copy.at(-1);
         if (Array.isArray(last)) last.push(line.slice(2));
@@ -132,6 +135,8 @@ function readProject(folder) {
   if (!title || !summary || !hero || !category)
     fail('Provide a title, summary, cover image and category.');
   if (brief && !highlights.items.length) fail('Add highlights for a brief project.');
+  highlights.media = [...highlights.media, hero, ...noteMedia]
+    .filter((item, i, all) => all.findIndex(a => a.src === item.src) === i);
   for (const s of sections) s.rows = s.rows.filter(row => row.media.length || row.copy.length);
   const populated = sections.filter(s => s.rows.length);
   if (!brief && populated.length < 3) fail('Provide at least three populated ## report sections.');

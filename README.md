@@ -38,7 +38,9 @@ I fit the gearbox inside a brushless motor to shorten a robotic joint.
 
 An optional sentence above the bullets replaces the introduction on the detail page only. Images and clips under Highlights appear first in the gallery in the order you list them. Put your best view first. The gallery also includes the cover, plus all media from the notes on brief projects. Each file appears once in the gallery.
 
-Any extra `##` sections on a brief project open under **Design notes**. For a full report like the framing nailer, omit `layout: brief` and include at least three populated `##` sections after the highlights. The report stays open below the overview.
+On a brief project, write each highlight as `- **Label** Description` on its own line. Each description wraps across the full text column, so you can add more detail or more bullets. Extra `##` sections stay in the project README on GitHub. The site displays their media in the gallery and omits their headings and text.
+
+For a full report like the framing nailer, omit `layout: brief` and include at least three populated `##` sections after the highlights. The report stays open below the overview.
 
 Use `###` for a subsection, `####` for a smaller heading and `- ` for bullets. In the report use `*italics*`, `**bold**`, `***bold italics***`, inline code or `[link text](URL)`. Link to another project with `/projects/its-slug/`. Standalone prompts like `[Add test results]` stay in the Markdown until you replace them. The site hides these prompts and any empty headings.
 
@@ -63,7 +65,7 @@ Use `###` for a subsection, `####` for a smaller heading and `- ` for bullets. I
 [Watch the second pickup test](pickup.mp4)
 ```
 
-Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens. In brief projects, the next paragraph after a photo starts a new row.
+Upload media to the same folder using **Add file → Upload files**. Match spelling and capitalization exactly. Use simple filenames with hyphens.
 
 ### Previewing photo sizes and crops
 
@@ -71,7 +73,7 @@ Add `?crop` to the end of a page URL, before any # section link. Start with [Pro
 
 - On Home and Projects, adjust the cover width, height and crop position. Both cards share the saved settings.
 - Choose **Resize project photos** or open a project with `?crop`. Select a photo, adjust its width as a percentage of its column and choose a height. **Auto height** keeps the original proportions. A fixed height crops to fill the frame. The full photo still opens on click outside preview.
-- Select **Match widths** to apply the selected width to other photos in the same gallery, row or stack. **Done** hides the panel. Select any photo to reopen it.
+- Select **Match widths** to apply the selected width to other photos in the same gallery. **Done** hides the panel. Select any photo to reopen it.
 - Before reloading or leaving the page, choose **Copy settings** and **Edit README**. Paste the lines inside the header below `tools`, replacing matching keys, then commit. The project photo editor copies all changed photo sizes together. Save cover settings separately. **How to save** shows the exact lines.
 
 For example, these settings keep the lower edge of the cover visible, resize the project card image and give both gallery images equal widths.
@@ -88,17 +90,6 @@ Remove a size line to restore the original layout. Widths range from 10% to 100%
 ### Photo layout
 
 In full reports, the photos under each heading share a gallery in the order listed. A new heading or a full-width video ends that group. Text flows beside the photos on desktop and continues across the page below them. On phones, the photos follow the heading. Use descriptive image text for the centered captions.
-
-Inside a brief project's **Design notes**, the space between two image lines controls their layout.
-
-- **Stacked beside the text** — Leave a blank line between the photos. On phones, both photos appear below the text.
-- **Side by side below the text** — Put the photos on consecutive lines. They wrap when space is limited.
-
-```md
-![Labelled modules](labeledmodules.webp)
-
-![Capability testing](assumptiontest.webp)
-```
 
 The text inside image and video links describes the media for accessibility. It also supplies the caption in the overview and report galleries.
 

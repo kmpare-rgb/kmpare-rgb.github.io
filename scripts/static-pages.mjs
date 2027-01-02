@@ -4,6 +4,10 @@ import { readProjects } from './projects.mjs';
 const projects = readProjects();
 // Keep the original PDF URL working for existing links.
 fs.copyFileSync('dist/Kalen_Pare_Resume.pdf', 'dist/resume.pdf');
+// Vite copies public/work verbatim. Leave short-project notes in GitHub only.
+for (const { brief, folder } of projects) {
+  if (brief) fs.rmSync(path.join('dist', 'work', folder, 'README.md'), { force: true });
+}
 const template=fs.readFileSync('dist/index.html','utf8');
 const base=(process.env.VITE_BASE_PATH||'/').replace(/\/?$/,'/');
 const origin=(process.env.SITE_URL||'').replace(/\/$/,'');

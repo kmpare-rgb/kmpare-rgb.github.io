@@ -178,30 +178,13 @@
   border-radius: 6px;
   color: white;
 }
-.project-notes summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 650;
-  padding: 14px clamp(24px, 3.1vw, 42px);
-  background: #f6fbff;
-  color: var(--accent);
-  border-top: 1px solid var(--border);
-  list-style: none;
+.story:not(.report) .overview { border-radius: 24px; }
+.story:not(.report) .overview-details dl > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-block: 12px;
 }
-.project-notes summary::-webkit-details-marker { display: none; }
-.project-notes summary::after { content: '+'; font-size: 24px; line-height: 1; }
-.project-notes[open] summary::after { content: '−'; }
-.project-notes summary:hover { background: #eaf5ff; }
-.project-notes:not([open]) summary { border-radius: 0 0 24px 24px; }
-.overview:has(+ .story-viewer) { border-radius: 24px; }
-.story-row.paired {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
-  gap: var(--gutter);
-  align-items: center;
-}
+.story:not(.report) .overview-details dl > div:last-child { padding-bottom: 0; }
 .story-nav {
   display: flex;
   flex-wrap: wrap;
@@ -212,8 +195,6 @@
   color: var(--accent);
 }
 .story-section { padding: var(--gutter); }
-.story-section:has(> .paired:first-of-type) > h2 { margin-bottom: 0; }
-.story-section > .paired:first-of-type { padding-top: 22px; }
 .story-section + .story-section { border-top: 1px solid var(--border); }
 .story-section:last-of-type { border-radius: 0 0 28px 28px; }
 .story-section h2 { font-size: clamp(31px, 3.1vw, 44px); margin-bottom: 0.8em; }
@@ -232,8 +213,7 @@
 .story-copy a:hover { color: #00487e; }
 .story-copy code { font-family: ui-monospace, monospace; font-size: .9em; overflow-wrap: anywhere; }
 .story-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; align-items: center; }
-.story-media.stacked { display: flex; flex-direction: column; min-width: 0; }
-.story-row:not(.paired) .story-copy + .story-media { margin-top: 26px; }
+.story-row .story-copy + .story-media { margin-top: 26px; }
 .story-photo, .story-media video {
   width: 100%;
   display: block;
@@ -261,7 +241,7 @@ body:has(.story-viewer[open]) { overflow: hidden; }
 .story-next strong { display: block; margin-top: 6px; font-size: clamp(23px, 2.6vw, 36px); letter-spacing: -.035em; line-height: 1.2; }
 @media (max-width: 800px) {
   .story { --gutter: 22px; }
-  .overview, .story-row.paired { grid-template-columns: minmax(0, 1fr); }
+  .overview { grid-template-columns: minmax(0, 1fr); }
   .overview { --pad: clamp(17px, 4vw, 28px); gap: 18px; }
   .gallery { grid-column: auto; grid-row: auto; --frame: min(70vw, 380px); width: 100%; }
   .gallery-controls { gap: 8px; font-size: 12px; }
@@ -270,7 +250,6 @@ body:has(.story-viewer[open]) { overflow: hidden; }
   .gallery-strip { --thumb-gap: 4px; }
   .gallery-controls button { width: 34px; height: 34px; }
   .overview-details dl > div { font-size: 15px; }
-  .project-notes summary { padding-inline: 20px; }
   .story h1 { font-size: clamp(32px, 7vw, 46px); }
   .story-nav { gap: 10px 18px; font-size: 14px; }
   .story-section { padding-block: 32px; }
