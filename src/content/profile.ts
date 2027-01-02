@@ -6,7 +6,7 @@ export const profile = {
   "phone": "+1 (780) 224 1501",
   "linkedin": "https://www.linkedin.com/in/kalenpare",
   "github": "",
-  "resume": "resume.pdf",
+  "resume": "Kalen_Pare_Resume.pdf",
   "heroPhoto": {
     "src": "images/profile/kalen-pare-headshot.webp",
     "alt": "Kalen Pare in a charcoal suit and black tie",

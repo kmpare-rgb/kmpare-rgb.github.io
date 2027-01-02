@@ -112,7 +112,7 @@ The content reader in [scripts/projects.mjs](scripts/projects.mjs) supports the 
 
 ## Other edits
 
-- Replace [the resume PDF](public/resume.pdf) and [its first-page preview](public/resume-page-1.webp) together.
+- Replace [the resume PDF](public/Kalen_Pare_Resume.pdf) and [its first-page preview](public/resume-page-1.webp) together. Update the preview version in [the resume page](src/pages/Experience.tsx) to refresh cached images. The build also copies the PDF to the original `/resume.pdf` URL.
 - Edit the [profile](src/content/profile.ts), [education](src/content/education.ts), [experience](src/content/experience.ts) and [skills](src/content/skills.ts) separately.
 ## Contact form
 

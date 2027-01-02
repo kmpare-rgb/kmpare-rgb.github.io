@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readProjects } from './projects.mjs';
 const projects = readProjects();
+// Keep the original PDF URL working for existing links.
+fs.copyFileSync('dist/Kalen_Pare_Resume.pdf', 'dist/resume.pdf');
 const template=fs.readFileSync('dist/index.html','utf8');
 const base=(process.env.VITE_BASE_PATH||'/').replace(/\/?$/,'/');
 const origin=(process.env.SITE_URL||'').replace(/\/$/,'');
