@@ -8,7 +8,7 @@ tools: ABB robotics, CNC milling, Tool calibration
 
 A robot-mounted spindle cuts notches across a row of timber studs held in a common fixture.
 
-![ABB robot carrying a spindle above a timber frame](robot.webp)
+![ABB robot carrying a spindle above a timber frame](StudNotchingHero.webp)
 
 ## Highlights
 
@@ -18,9 +18,9 @@ An ABB robot machines matching notches across a batch of timber studs.
 - **Tool path** The robot moves the spindle across the entire row without reclamping the studs.
 - **Cut geometry** The cutter leaves a flat-bottomed notch with a shoulder on either side.
 
-![ABB robot and spindle above the timber frame](robot.webp)
-[Notching a row of studs at 8× speed](notching.mp4)
-![Finished notch across the clamped studs](notch.webp)
+![ABB robot and spindle above the timber frame](StudNotchingHero.webp)
+[Notching a row of 2x6 studs at 8× speed](notching.mp4)
+![Finished product installed in a customers building](notch.webp)
 
 ## The task
 
