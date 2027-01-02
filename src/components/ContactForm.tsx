@@ -1,8 +1,20 @@
 import { useState, type FormEvent } from 'react';
+import { profile } from '../content/profile';
 
 const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
-export function ContactForm() {
+export function ContactSection() {
+  return (
+    <section className="contact-section container">
+      <h2>Contact</h2>
+      <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      <ContactForm />
+    </section>
+  );
+}
+
+function ContactForm() {
+  const [widgetSize] = useState(() => window.matchMedia('(max-width: 389px)').matches ? 'compact' : 'flexible');
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState('');
   if (!siteKey) return null;
@@ -44,7 +56,7 @@ export function ContactForm() {
       </div>
       <label>Message<textarea name="message" rows={7} maxLength={5000} required /></label>
       <script async src="https://challenges.cloudflare.com/turnstile/v0/api.js" />
-      <div className="cf-turnstile" data-sitekey={siteKey} data-action="contact" data-size="flexible" />
+      <div className="cf-turnstile" data-sitekey={siteKey} data-action="contact" data-size={widgetSize} />
       <button type="submit" className="button primary" disabled={sending}>Send Message</button>
       <p id="form-status" role="status">{status}</p>
     </form>
